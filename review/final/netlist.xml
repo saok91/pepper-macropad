@@ -1,0 +1,1581 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>C:\Users\AtA\projects\pepper-macropad\kicad\pepper\pepper.kicad_sch</source>
+    <date>2026-12-08T12:48:30</date>
+    <tool>Eeschema 10.0.4</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title/>
+        <company/>
+        <rev/>
+        <date/>
+        <source>pepper.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <description>MLCC 0805, X5R/X7R, 10V minimum</description>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">MLCC 0805, X5R/X7R, 10V minimum</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>73ebe8b9-fb7c-480e-a99d-6f105d29cbcf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <description>MLCC 0805, X5R/X7R, 10V minimum</description>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">MLCC 0805, X5R/X7R, 10V minimum</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7271d01d-e701-4646-972a-1572b721fb74</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>4.7uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <description>MLCC 0805, X5R/X7R, 10V minimum</description>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">MLCC 0805, X5R/X7R, 10V minimum</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>847f4977-ec09-4064-942f-fa3d0f4bba1c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a1ec797f-2e4a-4926-85af-b23f5f19cd89</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7a16cae8-846b-4ab7-b562-ae59713521da</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a91588b5-865a-45cd-a44d-5ddf40fc8c19</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D4">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4f8d8bbd-3ad7-4275-a679-a25e4f3aa392</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D5">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ddf6ac6c-2d73-4282-8762-45a7f4b42bf0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D6">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fa864a03-8961-44a5-ad19-8e007fbfec07</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D7">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>46a95c9f-7ede-450c-82e7-ea54aaa22f9a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D8">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ccd486cd-6ee8-45b2-b2ec-05a866396015</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D9">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d071699-caeb-45c4-9fd1-2cfff5512945</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D10">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>17e439d8-1e1b-4a31-acd3-cbc6016ac807</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D11">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5d75aa3c-7257-4971-b8db-48a09bd90a72</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D12">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a46795aa-2872-47ac-bae0-88b41ceb7bc2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D13">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f893dcbc-d0c9-4040-b233-0b0e9f4a43b2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D14">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ab439240-ef24-4867-b047-35dd46a577ac</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D15">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>39842aba-682b-4861-a464-4d58e6e131d6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D16">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>52c3a666-8d14-4307-a09d-02d32bdf216d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D17">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <datasheet>https://www.vishay.com/docs/86356/1n4148w.pdf</datasheet>
+      <description>Diode for simulation or PCB</description>
+      <fields>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet">https://www.vishay.com/docs/86356/1n4148w.pdf</field>
+        <field name="Description">Diode for simulation or PCB</field>
+      </fields>
+      <libsource lib="Simulation_SPICE" part="D" description="Diode for simulation or PCB"/>
+      <property name="Sim.Device" value="D"/>
+      <property name="Sim.Pins" value="1=K 2=A"/>
+      <property name="Sim.Params" value="rs=50m cjo=10p"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="simulation"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>71b15e88-33cd-470d-9cd0-9b1ba8c9a057</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>Conn_01x04_Pin</value>
+      <footprint>MNP02:SSD1306</footprint>
+      <description>Generic connector, single row, 01x04, script generated</description>
+      <fields>
+        <field name="Footprint">MNP02:SSD1306</field>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x04, script generated</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_01x04_Pin" description="Generic connector, single row, 01x04, script generated"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d20a2da6-e4b1-433f-a685-e7f35abaf662</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>Conn_01x02</value>
+      <footprint>MNP02:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal_pepper</footprint>
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <fields>
+        <field name="Footprint">MNP02:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal_pepper</field>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>248f51ec-a30a-49e5-b60e-337645bb1e90</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>4.7k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <description>Optional I2C pull-up; fit if OLED has no suitable pull-ups</description>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Optional I2C pull-up; fit if OLED has no suitable pull-ups</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e469a8ee-bbc1-4e60-bb70-f653d5fa268d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>4.7k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <description>Optional I2C pull-up; fit if OLED has no suitable pull-ups</description>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Optional I2C pull-up; fit if OLED has no suitable pull-ups</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fb98b78f-c04c-4fb7-aab9-ca3143f6eaff</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW1">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>99134732-d1a6-42d0-afd5-e57404779d86</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW2">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5eaed682-032a-4d22-88dc-35cf899e1b37</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW3">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>20a562e3-69bf-4bc7-af30-2ce43be2d74b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW4">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>deef0b03-ddcb-4cbf-b31b-339fed63f50e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW5">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7109cf3b-e522-42ff-a537-6ef59415b9bf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW6">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4317ce27-8302-4f06-a71a-9e939c319868</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW7">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1833ec76-6767-41ef-9c31-3507079c4c65</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW8">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f99c9d9e-0914-4e4e-80c1-5650d0b6b3ea</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW9">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>78d57f10-0e65-4470-b5b0-cc1995e4d49f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW10">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2d0a527e-06d5-4e9b-ba3e-3930df039262</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW11">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_2.00u_90deg</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_2.00u_90deg</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>20e0859f-b777-4e32-9eb7-6a1ab6ad4e86</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW12">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b34cbcb1-25fa-48bc-92ec-4457087ca187</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW13">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b869da62-1647-40e9-8bcc-f2c4a282e38a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW14">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3225dad5-8a90-4c63-8986-da8fd19cd1c2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW15">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_2.00u</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_2.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3bfa4062-afd7-45c9-afe4-6b2ca1d3961d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW16">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6d7e86e4-1756-4b13-8d66-d2b8fe3994f9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW17">
+      <value>SW_Push_45deg</value>
+      <footprint>MNP02:MNP_SW_Hotswap_Kailh_MX_2.00u_90deg</footprint>
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Footprint">MNP02:MNP_SW_Hotswap_Kailh_MX_2.00u_90deg</field>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push_45deg" description="Push button switch, normally open, two pins, 45° tilted"/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1a5478a8-57c3-4893-bcc3-47a037845681</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>XIAO-nRF52840-Plus</value>
+      <footprint>Seeed XIAO Plus:XIAO-nRF52840-Plus-SMD</footprint>
+      <fields>
+        <field name="Footprint">Seeed XIAO Plus:XIAO-nRF52840-Plus-SMD</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Seeed XIAO Plus" part="XIAO-nRF52840_Plus_SMD" description=""/>
+      <property name="Sheetname" value="pepper"/>
+      <property name="Sheetfile" value="pepper.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8c477295-26b4-4eee-b282-f0e005daec76</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="32"/>
+            <pin num="33"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="8"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Connector" part="Conn_01x04_Pin">
+      <description>Generic connector, single row, 01x04, script generated</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x04_Pin</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x04, script generated</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x02">
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Seeed XIAO Plus" part="XIAO-nRF52840_Plus_SMD">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value"/>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="P0.02_AIN0_LOW_A0_D0" type="passive"/>
+        <pin num="2" name="P0.03_AIN1_LOW_A1_D1" type="passive"/>
+        <pin num="3" name="P0.28_AIN4_LOW_A2_D2" type="passive"/>
+        <pin num="4" name="P0.29_AIN5_LOW_A3_D3" type="passive"/>
+        <pin num="5" name="P0.04_AIN2_A4_D4" type="passive"/>
+        <pin num="6" name="P0.05_AIN3_A5_D5" type="passive"/>
+        <pin num="7" name="P1.11_TX_D6" type="passive"/>
+        <pin num="8" name="P1.12_RX_D7" type="passive"/>
+        <pin num="9" name="P1.13_SCK_D8" type="passive"/>
+        <pin num="10" name="P1.14_MISO_D9" type="passive"/>
+        <pin num="11" name="P1.15_MOSI_D10" type="passive"/>
+        <pin num="12" name="3V3" type="power_out"/>
+        <pin num="13" name="GND" type="passive"/>
+        <pin num="14" name="5V" type="passive"/>
+        <pin num="15" name="P0.15_I2S_SD" type="passive"/>
+        <pin num="16" name="P0.19_I2S_SCK" type="passive"/>
+        <pin num="17" name="P1.01_I2S_WS" type="passive"/>
+        <pin num="18" name="P0.09/NFC1/RX1" type="passive"/>
+        <pin num="19" name="P0.10/NFC2/TX1" type="passive"/>
+        <pin num="20" name="P0.31_AIN7_BAT" type="passive"/>
+        <pin num="21" name="P1.03_SCK1" type="passive"/>
+        <pin num="22" name="P1.05_MISO1" type="passive"/>
+        <pin num="23" name="P1.07_MOSI1" type="passive"/>
+        <pin num="24" name="SWDIO" type="passive"/>
+        <pin num="25" name="SWDCLK" type="passive"/>
+        <pin num="26" name="REST" type="passive"/>
+        <pin num="27" name="GND" type="passive"/>
+        <pin num="32" name="VBAT" type="passive"/>
+        <pin num="33" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Simulation_SPICE" part="D">
+      <description>Diode for simulation or PCB</description>
+      <docs>https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#cha_DIODEs</docs>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#cha_DIODEs</field>
+        <field name="Description">Diode for simulation or PCB</field>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+        <field name="Sim.Params">rs=50m cjo=10p</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Switch" part="SW_Push_45deg">
+      <description>Push button switch, normally open, two pins, 45° tilted</description>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_Push_45deg</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, normally open, two pins, 45° tilted</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Connector">
+      <uri>${KICAD10_SYMBOL_DIR}/Connector.kicad_sym</uri>
+    </library>
+    <library logical="Connector_Generic">
+      <uri>${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>${KICAD10_SYMBOL_DIR}/Device.kicad_sym</uri>
+    </library>
+    <library logical="Seeed XIAO Plus">
+      <uri>${KIPRJMOD}/pepper.kicad_sym</uri>
+    </library>
+    <library logical="Simulation_SPICE">
+      <uri>${KICAD10_SYMBOL_DIR}/Simulation_SPICE.kicad_sym</uri>
+    </library>
+    <library logical="Switch">
+      <uri>${KICAD10_SYMBOL_DIR}/Switch.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3" class="Default">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="J1" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="3V3_12" pintype="power_out"/>
+    </net>
+    <net code="2" name="BAT" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="U1" pin="32" pinfunction="VBAT_32" pintype="passive"/>
+    </net>
+    <net code="3" name="C1" class="Default">
+      <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW12" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW15" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW5" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW8" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="P1.15_MOSI_D10_11" pintype="passive"/>
+    </net>
+    <net code="4" name="C2" class="Default">
+      <node ref="SW13" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW6" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW9" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="P1.14_MISO_D9_10" pintype="passive"/>
+    </net>
+    <net code="5" name="C3" class="Default">
+      <node ref="SW10" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW14" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW16" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW7" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="9" pinfunction="P1.13_SCK_D8_9" pintype="passive"/>
+    </net>
+    <net code="6" name="C4" class="Default">
+      <node ref="SW11" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW17" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="P1.12_RX_D7_8" pintype="passive"/>
+    </net>
+    <net code="7" name="GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="J1" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="GND_13" pintype="passive"/>
+      <node ref="U1" pin="27" pinfunction="GND_27" pintype="passive"/>
+      <node ref="U1" pin="33" pinfunction="GND_33" pintype="passive"/>
+    </net>
+    <net code="8" name="Net-(D1-A)" class="Default">
+      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW1" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="9" name="Net-(D2-A)" class="Default">
+      <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW2" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="10" name="Net-(D3-A)" class="Default">
+      <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW3" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="11" name="Net-(D4-A)" class="Default">
+      <node ref="D4" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW4" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="12" name="Net-(D5-A)" class="Default">
+      <node ref="D5" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW5" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="13" name="Net-(D6-A)" class="Default">
+      <node ref="D6" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW6" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="14" name="Net-(D7-A)" class="Default">
+      <node ref="D7" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW7" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="15" name="Net-(D8-A)" class="Default">
+      <node ref="D8" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW8" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="16" name="Net-(D9-A)" class="Default">
+      <node ref="D9" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW9" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="17" name="Net-(D10-A)" class="Default">
+      <node ref="D10" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW10" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="18" name="Net-(D11-A)" class="Default">
+      <node ref="D11" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW11" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="19" name="Net-(D12-A)" class="Default">
+      <node ref="D12" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW12" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="20" name="Net-(D13-A)" class="Default">
+      <node ref="D13" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW13" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="21" name="Net-(D14-A)" class="Default">
+      <node ref="D14" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW14" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="22" name="Net-(D15-A)" class="Default">
+      <node ref="D15" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW15" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="23" name="Net-(D16-A)" class="Default">
+      <node ref="D16" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW16" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="24" name="Net-(D17-A)" class="Default">
+      <node ref="D17" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW17" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="25" name="R1" class="Default">
+      <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D3" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D4" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="P1.11_TX_D6_7" pintype="passive"/>
+    </net>
+    <net code="26" name="R2" class="Default">
+      <node ref="D5" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D6" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D7" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="P0.29_AIN5_LOW_A3_D3_4" pintype="passive"/>
+    </net>
+    <net code="27" name="R3" class="Default">
+      <node ref="D10" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D11" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D8" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D9" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="P0.28_AIN4_LOW_A2_D2_3" pintype="passive"/>
+    </net>
+    <net code="28" name="R4" class="Default">
+      <node ref="D12" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D13" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D14" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="P0.03_AIN1_LOW_A1_D1_2" pintype="passive"/>
+    </net>
+    <net code="29" name="R5" class="Default">
+      <node ref="D15" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D16" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D17" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="P0.02_AIN0_LOW_A0_D0_1" pintype="passive"/>
+    </net>
+    <net code="30" name="SCL" class="Default">
+      <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="P0.05_AIN3_A5_D5_6" pintype="passive"/>
+    </net>
+    <net code="31" name="SDA" class="Default">
+      <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="P0.04_AIN2_A4_D4_5" pintype="passive"/>
+    </net>
+    <net code="32" name="unconnected-(U1-5V-Pad14)" class="Default">
+      <node ref="U1" pin="14" pinfunction="5V_14" pintype="passive+no_connect"/>
+    </net>
+    <net code="33" name="unconnected-(U1-P0.09/NFC1/RX1-Pad18)" class="Default">
+      <node ref="U1" pin="18" pinfunction="P0.09/NFC1/RX1_18" pintype="passive+no_connect"/>
+    </net>
+    <net code="34" name="unconnected-(U1-P0.10/NFC2/TX1-Pad19)" class="Default">
+      <node ref="U1" pin="19" pinfunction="P0.10/NFC2/TX1_19" pintype="passive+no_connect"/>
+    </net>
+    <net code="35" name="unconnected-(U1-P0.15_I2S_SD-Pad15)" class="Default">
+      <node ref="U1" pin="15" pinfunction="P0.15_I2S_SD_15" pintype="passive+no_connect"/>
+    </net>
+    <net code="36" name="unconnected-(U1-P0.19_I2S_SCK-Pad16)" class="Default">
+      <node ref="U1" pin="16" pinfunction="P0.19_I2S_SCK_16" pintype="passive+no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(U1-P0.31_AIN7_BAT-Pad20)" class="Default">
+      <node ref="U1" pin="20" pinfunction="P0.31_AIN7_BAT_20" pintype="passive+no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(U1-P1.01_I2S_WS-Pad17)" class="Default">
+      <node ref="U1" pin="17" pinfunction="P1.01_I2S_WS_17" pintype="passive+no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(U1-P1.03_SCK1-Pad21)" class="Default">
+      <node ref="U1" pin="21" pinfunction="P1.03_SCK1_21" pintype="passive+no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(U1-P1.05_MISO1-Pad22)" class="Default">
+      <node ref="U1" pin="22" pinfunction="P1.05_MISO1_22" pintype="passive+no_connect"/>
+    </net>
+    <net code="41" name="unconnected-(U1-P1.07_MOSI1-Pad23)" class="Default">
+      <node ref="U1" pin="23" pinfunction="P1.07_MOSI1_23" pintype="passive+no_connect"/>
+    </net>
+    <net code="42" name="unconnected-(U1-REST-Pad26)" class="Default">
+      <node ref="U1" pin="26" pinfunction="REST_26" pintype="passive+no_connect"/>
+    </net>
+    <net code="43" name="unconnected-(U1-SWDCLK-Pad25)" class="Default">
+      <node ref="U1" pin="25" pinfunction="SWDCLK_25" pintype="passive+no_connect"/>
+    </net>
+    <net code="44" name="unconnected-(U1-SWDIO-Pad24)" class="Default">
+      <node ref="U1" pin="24" pinfunction="SWDIO_24" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

@@ -1,0 +1,43 @@
+{
+  "status": "PASS_WITH_ASSEMBLY_CONDITIONS",
+  "matrix": [
+    "SW1: C1 -> switch -> D1 anode -> cathode -> R1",
+    "SW2: C2 -> switch -> D2 anode -> cathode -> R1",
+    "SW3: C3 -> switch -> D3 anode -> cathode -> R1",
+    "SW4: C4 -> switch -> D4 anode -> cathode -> R1",
+    "SW5: C1 -> switch -> D5 anode -> cathode -> R2",
+    "SW6: C2 -> switch -> D6 anode -> cathode -> R2",
+    "SW7: C3 -> switch -> D7 anode -> cathode -> R2",
+    "SW8: C1 -> switch -> D8 anode -> cathode -> R3",
+    "SW9: C2 -> switch -> D9 anode -> cathode -> R3",
+    "SW10: C3 -> switch -> D10 anode -> cathode -> R3",
+    "SW11: C4 -> switch -> D11 anode -> cathode -> R3",
+    "SW12: C1 -> switch -> D12 anode -> cathode -> R4",
+    "SW13: C2 -> switch -> D13 anode -> cathode -> R4",
+    "SW14: C3 -> switch -> D14 anode -> cathode -> R4",
+    "SW15: C1 -> switch -> D15 anode -> cathode -> R5",
+    "SW16: C3 -> switch -> D16 anode -> cathode -> R5",
+    "SW17: C4 -> switch -> D17 anode -> cathode -> R5"
+  ],
+  "pad_geometry": "unchanged except OLED translated 1.5mm left",
+  "erc": 0,
+  "drc_errors": 0,
+  "drc_warnings": 2,
+  "unconnected": 0,
+  "parity": 0,
+  "source_sha256": {
+    "kicad\\pepper\\pepper.kicad_pcb": "9822c3e48c9df4b05c0381728d012885837d83eb8422866ced92ff1c3abfed8f",
+    "kicad\\pepper\\pepper.kicad_pro": "d2cdb773d5acf9c23820e011ab1495b671387fe6c3ab5dc40d9b00057071ba61",
+    "kicad\\pepper\\pepper.kicad_sch": "f0faaffd9597e0f40e6c0c8ee09be8b45159361c63eb70ac0dd755bc905b39b3"
+  },
+  "oled_pullups": {
+    "R1": "SDA to +3V3, 4.7k, 0805, DNP",
+    "R2": "SCL to +3V3, 4.7k, 0805, DNP"
+  },
+  "decoupling": {
+    "C1": "1uF BAT-GND",
+    "C2": "100nF +3V3-GND; ground via",
+    "C3": "4.7uF +3V3-GND",
+    "package": "0805 X5R/X7R >=10V; fitted"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "status": "GEOMETRY_PASS_PHYSICAL_FIT_REQUIRED",
+  "units": "mm",
+  "thickness_mm": 1.5,
+  "width_mm": 76.2,
+  "height_mm": 118.109625,
+  "switch_count": 17,
+  "stabilizer_2u_keys": [
+    11,
+    15,
+    17
+  ],
+  "mounts": [
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "H6"
+  ],
+  "minimum_web_mm": 0.7,
+  "pcb_sha256": "9822c3e48c9df4b05c0381728d012885837d83eb8422866ced92ff1c3abfed8f",
+  "sources": [
+    "https://cdn.sparkfun.com/datasheets/Components/Switches/MX%20Series.pdf",
+    "https://www.xemstudio.com/objects/cherry-mx-plate-mount-stabilizer-cutouts/"
+  ],
+  "note": "Cherry nominal geometry; clone stabilizer and cutter kerf require coupon fit. RF notch is conservative, not RF qualification."
+}

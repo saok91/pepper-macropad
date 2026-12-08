@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "tests": [
+    "DXF mm units",
+    "closed valid contours",
+    "no overlaps",
+    "17 switch centres and locking clips",
+    "5 mounting hole centres",
+    "coupon geometry"
+  ],
+  "dxf_sha256": "f129ec9ad2fb3e3eacc3062352f634c3b8a6e4fb0ab53a97041b84b8dbeaf4e0",
+  "physical_fit_tested": false
+}

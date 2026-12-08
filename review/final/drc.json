@@ -1,0 +1,75 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T12:48:28",
+    "ignored_checks": [
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.4",
+    "schematic_parity": [],
+    "source": "pepper.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH pad 1 [BAT] of J2",
+                    "pos": {
+                        "x": 84.0,
+                        "y": 39.0
+                    },
+                    "uuid": "26e403e8-02b3-4ba4-9225-9d29602ae454"
+                },
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 78.5,
+                        "y": 40.0
+                    },
+                    "uuid": "8001bebb-12b3-43b6-9632-487125ce1e60"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH pad 2 [GND] of J2",
+                    "pos": {
+                        "x": 84.0,
+                        "y": 41.5
+                    },
+                    "uuid": "c420f77a-4b57-4e3b-97ee-d4543c35e746"
+                },
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 78.5,
+                        "y": 40.0
+                    },
+                    "uuid": "8001bebb-12b3-43b6-9632-487125ce1e60"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        }
+    ]
+}

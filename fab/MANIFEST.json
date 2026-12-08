@@ -1,0 +1,35 @@
+{
+  "status": "PROTOTYPE_WITH_ASSEMBLY_CONDITIONS",
+  "date": "2026-12-08",
+  "source_sha256": {
+    "kicad\\pepper\\pepper.kicad_pcb": "9822c3e48c9df4b05c0381728d012885837d83eb8422866ced92ff1c3abfed8f",
+    "kicad\\pepper\\pepper.kicad_pro": "d2cdb773d5acf9c23820e011ab1495b671387fe6c3ab5dc40d9b00057071ba61",
+    "kicad\\pepper\\pepper.kicad_sch": "f0faaffd9597e0f40e6c0c8ee09be8b45159361c63eb70ac0dd755bc905b39b3"
+  },
+  "files_sha256": {
+    "pepper-B_Cu.gbl": "12d8ae9ff132fd3bbdd6fb50e978cde579baec475906e21974e4879c9e3d9c8d",
+    "pepper-B_Mask.gbs": "7e710af61668f63150b19172df0decece9a5acbcb9a2741262809d1344780371",
+    "pepper-B_Silkscreen.gbo": "0ba80e7e486fed9e5e0da4672be5414ca6badb6b7a023a4848e6dcccc1f283bc",
+    "pepper-Edge_Cuts.gm1": "b98c15539ee48aa65a81da80b5f68fd87f142ee25a233c5787578f7b6c7300c9",
+    "pepper-F_Cu.gtl": "4df65213af05404a4e6bea2a749395b0cd1e6cb43e207d0f6340d4228508cee4",
+    "pepper-F_Mask.gts": "b51b1a8206f35ec9160a248a0bffd9fc5850b329f8e29c9dcd85b91297a0b51a",
+    "pepper-F_Silkscreen.gto": "faa1b79de20020b4206f6d5b375e9ae2eecfbeddaa234e252fca636d45993476",
+    "pepper-job.gbrjob": "b424d01edeecb4689b2e04f71f6c43adb788a5b1d04fbd87cd8d1582cea52f5a",
+    "pepper-NPTH.drl": "e3097104f0ff28ce3f3d63e60576c574868bf5e3122da233afc75076e8b091c9",
+    "pepper-PTH.drl": "70b065e27e246d386c653df2721aedbe8c9c52f8ff1b5d5face3f7a654951e01"
+  },
+  "erc": 0,
+  "drc_errors": 0,
+  "drc_warnings": 2,
+  "unconnected": 0,
+  "parity": 0,
+  "PTH": {
+    "0.3": 25,
+    "1.0": 6
+  },
+  "NPTH": {
+    "2.2": 6,
+    "3.05": 34,
+    "4.0": 17
+  }
+}

@@ -1,0 +1,4 @@
+__pycache__/
+strict/
+fabrication-preview/*
+!fabrication-preview/READ-ME-FIRST.txt

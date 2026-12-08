@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "archive": "pepper-prototype-2026-12-08.zip",
+  "archive_sha256": "0f65b4904dce41c936a169493c65c2c6fc12c45e55c47d77a9cdc5708f7eef31",
+  "verified_export_files": 10,
+  "PTH": {
+    "0.3": 25,
+    "1.0": 6
+  },
+  "NPTH": {
+    "2.2": 6,
+    "3.05": 34,
+    "4.0": 17
+  },
+  "limitation": "Archive integrity and drill counts checked; factory CAM/physical tests not performed."
+}
