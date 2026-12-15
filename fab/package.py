@@ -26,22 +26,28 @@ def drill_counts(path):
     return {str(sizes[t]): n for t,n in counts.items()}
 pth = drill_counts(SRC/'pepper-PTH.drl')
 npth = drill_counts(SRC/'pepper-NPTH.drl')
-assert pth == {'0.3':25,'1.0':6}, pth
+assert pth == {'0.3':25,'1.0':4}, pth
 assert npth == {'2.2':6,'3.05':34,'4.0':17}, npth
-manifest = {'status':'PROTOTYPE_WITH_ASSEMBLY_CONDITIONS','date':'2026-12-08',
+copper=(SRC/'pepper-B_Cu.gbl').read_text()
+for flash in ('X45110445Y-45036980D03*','X43110445Y-45036980D03*',
+              'X84000000Y-39000000D03*','X86000000Y-39000000D03*',
+              'X81600000Y-41250000D03*','X88400000Y-41250000D03*'):
+    assert flash in copper,flash
+assert not verified['drc_warnings']
+manifest = {'status':'PROTOTYPE_WITH_ASSEMBLY_CONDITIONS','date':'2026-12-16',
     'source_sha256':verified['source_sha256'],
     'files_sha256':{p.name:sha(p) for p in files},
     'erc':verified['erc'],'drc_errors':verified['drc_errors'],
     'drc_warnings':verified['drc_warnings'],'unconnected':verified['unconnected'],
     'parity':verified['parity'],'PTH':pth,'NPTH':npth}
-readme = '''PEPPER - PROTOTYPE ONLY - 2026-12-08
+readme = '''PEPPER - PROTOTYPE ONLY - 2026-12-16
 2-layer FR4 PCB, 1.6 mm thick; 76.2 x 118.109625 mm.
 Track/space 0.2/0.2 mm, min drill 0.3 mm, via 0.6 mm, copper-edge 0.5 mm.
 Both-side solder mask and silkscreen. Confirm process with fabricator.
 PTH and NPTH drill files are separate. Do NOT plate NPTH holes.
 No solder paste, stencil, placement or assembly order included.
 ERC 0; DRC errors 0; unconnected 0; schematic parity 0.
-Two known assembly warnings: J2 battery connector tails below J1 OLED.
+J2 is now JST B2B-PH-SM4-TB, PHR-2 lead, pin 1 BAT+, pin 2 GND. Verify polarity.
 Mount OLED raised and insulated; flat mounting is not acceptable.
 XIAO Plus underside battery pads need suitable soldering/reflow.
 Use a protected 1S 4.2 V LiPo or correctly wired external PCM.
@@ -50,7 +56,7 @@ Physical component fit, plate coupon and hardware/RF validation required.
 See project docs/assembly.md, review/README.md and plate/README.md.
 This is not a production release or a claim of physically tested hardware.
 '''
-archive = OUT/'pepper-prototype-2026-12-08.zip'
+archive = OUT/'pepper-prototype-2026-12-16.zip'
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
     for p in files: z.write(p,p.name)
     z.writestr('MANIFEST.json',json.dumps(manifest,indent=2)+'\n')

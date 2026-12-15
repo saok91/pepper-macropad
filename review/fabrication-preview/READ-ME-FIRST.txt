@@ -1,11 +1,11 @@
-PEPPER - PROTOTYPE ONLY - 2026-12-08
+PEPPER - PROTOTYPE ONLY - 2026-12-16
 2-layer FR4 PCB, 1.6 mm thick; 76.2 x 118.109625 mm.
 Track/space 0.2/0.2 mm, min drill 0.3 mm, via 0.6 mm, copper-edge 0.5 mm.
 Both-side solder mask and silkscreen. Confirm process with fabricator.
 PTH and NPTH drill files are separate. Do NOT plate NPTH holes.
 No solder paste, stencil, placement or assembly order included.
 ERC 0; DRC errors 0; unconnected 0; schematic parity 0.
-Two known assembly warnings: J2 battery connector tails below J1 OLED.
+J2 is now JST B2B-PH-SM4-TB, PHR-2 lead, pin 1 BAT+, pin 2 GND. Verify polarity.
 Mount OLED raised and insulated; flat mounting is not acceptable.
 XIAO Plus underside battery pads need suitable soldering/reflow.
 Use a protected 1S 4.2 V LiPo or correctly wired external PCM.

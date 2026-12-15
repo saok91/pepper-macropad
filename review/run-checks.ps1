@@ -14,5 +14,5 @@ try {
     Invoke-Checked @('sch','export','netlist','--format','kicadxml','-o','review/final/netlist.xml','kicad/pepper/pepper.kicad_sch')
     & $python review/verify_design.py
     if ($LASTEXITCODE -ne 0) { throw 'Independent design checks failed' }
-    Write-Output 'Passed electrical checks. Read review/README.md for two assembly warnings and release conditions.'
+    Write-Output 'Passed electrical checks. Read review/README.md for hardware validation and release conditions.'
 } finally { Pop-Location }

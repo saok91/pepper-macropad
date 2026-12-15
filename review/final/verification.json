@@ -19,16 +19,16 @@
     "SW16: C3 -> switch -> D16 anode -> cathode -> R5",
     "SW17: C4 -> switch -> D17 anode -> cathode -> R5"
   ],
-  "pad_geometry": "unchanged except OLED translated 1.5mm left",
+  "pad_geometry": "J1 shifted left 1.5 mm, U1 BAT/GND centered on Seeed Plus v1.1, J2 vertical SMD PH",
   "erc": 0,
   "drc_errors": 0,
-  "drc_warnings": 2,
+  "drc_warnings": 0,
   "unconnected": 0,
   "parity": 0,
   "source_sha256": {
-    "kicad\\pepper\\pepper.kicad_pcb": "9822c3e48c9df4b05c0381728d012885837d83eb8422866ced92ff1c3abfed8f",
+    "kicad\\pepper\\pepper.kicad_pcb": "68554df39aff99f352ad07554eb92a25d2ec406116af8ac1c33c00fdb9696982",
     "kicad\\pepper\\pepper.kicad_pro": "d2cdb773d5acf9c23820e011ab1495b671387fe6c3ab5dc40d9b00057071ba61",
-    "kicad\\pepper\\pepper.kicad_sch": "f0faaffd9597e0f40e6c0c8ee09be8b45159361c63eb70ac0dd755bc905b39b3"
+    "kicad\\pepper\\pepper.kicad_sch": "5e6776874efc0ec16768a3a1bc2eef7b9318328d8d0908b7c4cb8582ea9adb98"
   },
   "oled_pullups": {
     "R1": "SDA to +3V3, 4.7k, 0805, DNP",

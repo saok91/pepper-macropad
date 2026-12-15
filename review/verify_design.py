@@ -43,11 +43,22 @@ original=pcbnew.LoadBoard(str(P/'review/baseline/pepper.kicad_pcb'))
 old={f.GetReference():f for f in original.GetFootprints() if f.GetReference()!='M2'}
 for ref,f in old.items():
     now=fps[ref]
+    if ref=='J2':
+        assert now.GetFPID().GetLibItemName()=='JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical'
+        assert now.GetLayer()==pcbnew.B_Cu and now.GetValue()=='B2B-PH-SM4-TB'
+        assert sorted((p.GetNumber(),*pcbnew.ToMM(p.GetPosition()),p.GetNetname()) for p in now.Pads())==[
+            ('1',84,39,'BAT'),('2',86,39,'GND'),('MP',81.6,41.25,''),('MP',88.4,41.25,'')]
+        assert all(p.GetAttribute()==pcbnew.PAD_ATTRIB_SMD for p in now.Pads())
+        continue
     dx=pcbnew.FromMM(-1.5) if ref=='J1' else 0
     for before,after in zip(f.Pads(),now.Pads()):
         assert before.GetNumber()==after.GetNumber()
-        assert after.GetPosition().x-before.GetPosition().x==dx
-        assert after.GetPosition().y==before.GetPosition().y
+        if ref=='U1' and after.GetNumber() in ('32','33'):
+            x=45110445 if after.GetNumber()=='32' else 43110445
+            assert (after.GetPosition().x,after.GetPosition().y)==(x,45036980)
+        else:
+            assert after.GetPosition().x-before.GetPosition().x==dx
+            assert after.GetPosition().y==before.GetPosition().y
         assert before.GetSize()==after.GetSize() and before.GetDrillSize()==after.GetDrillSize()
         assert before.GetLayerSet().FmtBin()==after.GetLayerSet().FmtBin()
 bb=b.GetBoardEdgesBoundingBox(); ob=original.GetBoardEdgesBoundingBox()
@@ -56,10 +67,9 @@ assert len([z for z in b.Zones() if z.GetIsRuleArea()])==1
 erc=json.loads((out/'erc.json').read_text()); drc=json.loads((out/'drc.json').read_text())
 assert not any(s['violations'] for s in erc['sheets'])
 assert not drc['unconnected_items'] and not drc['schematic_parity']
-assert all(v['severity']=='warning' and v['type']=='pth_inside_courtyard' for v in drc['violations'])
-assert len(drc['violations'])==2
+assert not drc['violations'], drc['violations']
 hashes={str(p.relative_to(P)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (P/'kicad/pepper').glob('pepper.kicad_*') if p.suffix in ['.kicad_pcb','.kicad_sch','.kicad_pro']}
-result={'status':'PASS_WITH_ASSEMBLY_CONDITIONS','matrix':checks,'pad_geometry':'unchanged except OLED translated 1.5mm left','erc':0,'drc_errors':0,'drc_warnings':2,'unconnected':0,'parity':0,'source_sha256':hashes}
+result={'status':'PASS_WITH_ASSEMBLY_CONDITIONS','matrix':checks,'pad_geometry':'J1 shifted left 1.5 mm, U1 BAT/GND centered on Seeed Plus v1.1, J2 vertical SMD PH','erc':0,'drc_errors':0,'drc_warnings':0,'unconnected':0,'parity':0,'source_sha256':hashes}
 result['oled_pullups']={'R1':'SDA to +3V3, 4.7k, 0805, DNP','R2':'SCL to +3V3, 4.7k, 0805, DNP'}
 result['decoupling']={'C1':'1uF BAT-GND','C2':'100nF +3V3-GND; ground via','C3':'4.7uF +3V3-GND','package':'0805 X5R/X7R >=10V; fitted'}
 (out/'verification.json').write_text(json.dumps(result,indent=2)+'\n')

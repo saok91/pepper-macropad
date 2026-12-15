@@ -10,6 +10,7 @@ These files are the **source of truth** for the design and are version-controlle
 - `kicad/pepper/pepper.kicad_sch` – Schematic
 - `kicad/pepper/pepper.kicad_pcb` – PCB layout
 - `kicad/pepper/pepper.kicad_pro` – KiCad project configuration
+- [Printable enclosure](case/README.md) and [board review](review/second-pass.md)
 - `plate/` – 1.5 mm plate and physical fit coupon, DXF/SVG and geometry checks
 - `firmware/` – CircuitPython USB/BLE prototype and host tests
 - `docs/` – Parts, ordering, assembly and bench validation instructions
@@ -17,7 +18,7 @@ These files are the **source of truth** for the design and are version-controlle
 ### Generated files (ignored)
 The following files are intentionally **not tracked** via `.gitignore`:
 
-- 3D exports: `*.stl`, `*.step`, `*.stp`, `*.wrl`, `*.obj`
+- 3D exports outside `case/print/`: `*.stl`, `*.step`, `*.stp`, `*.wrl`, `*.obj`
 - Fabrication outputs: Gerbers, drills, pick-and-place files
 - KiCad autosave, backup, and cache files
 - BOM exports (`.csv`, `.xlsx`)
@@ -39,8 +40,8 @@ Generated outputs may be shared separately (e.g. releases) when the design is re
 ## Pre-fabrication review
 
 The schematic and board have been corrected and checked with KiCad 10.0.4.
-See [the review and assembly conditions](review/README.md) before ordering.
-Electrical checks pass; two explicit OLED/battery-connector assembly warnings remain.
+See [the Plus and connector audit](review/plus.md) before ordering.
+ERC and DRC pass without warnings. J2 uses JST PH 2 mm with pin 1 positive.
 Run `pwsh -NoProfile -File review/run-checks.ps1` to repeat the checks.
 
 ## Notes

@@ -1,31 +1,31 @@
 {
   "status": "PROTOTYPE_WITH_ASSEMBLY_CONDITIONS",
-  "date": "2026-12-08",
+  "date": "2026-12-16",
   "source_sha256": {
-    "kicad\\pepper\\pepper.kicad_pcb": "9822c3e48c9df4b05c0381728d012885837d83eb8422866ced92ff1c3abfed8f",
+    "kicad\\pepper\\pepper.kicad_pcb": "68554df39aff99f352ad07554eb92a25d2ec406116af8ac1c33c00fdb9696982",
     "kicad\\pepper\\pepper.kicad_pro": "d2cdb773d5acf9c23820e011ab1495b671387fe6c3ab5dc40d9b00057071ba61",
-    "kicad\\pepper\\pepper.kicad_sch": "f0faaffd9597e0f40e6c0c8ee09be8b45159361c63eb70ac0dd755bc905b39b3"
+    "kicad\\pepper\\pepper.kicad_sch": "5e6776874efc0ec16768a3a1bc2eef7b9318328d8d0908b7c4cb8582ea9adb98"
   },
   "files_sha256": {
-    "pepper-B_Cu.gbl": "12d8ae9ff132fd3bbdd6fb50e978cde579baec475906e21974e4879c9e3d9c8d",
-    "pepper-B_Mask.gbs": "7e710af61668f63150b19172df0decece9a5acbcb9a2741262809d1344780371",
-    "pepper-B_Silkscreen.gbo": "0ba80e7e486fed9e5e0da4672be5414ca6badb6b7a023a4848e6dcccc1f283bc",
-    "pepper-Edge_Cuts.gm1": "b98c15539ee48aa65a81da80b5f68fd87f142ee25a233c5787578f7b6c7300c9",
-    "pepper-F_Cu.gtl": "4df65213af05404a4e6bea2a749395b0cd1e6cb43e207d0f6340d4228508cee4",
-    "pepper-F_Mask.gts": "b51b1a8206f35ec9160a248a0bffd9fc5850b329f8e29c9dcd85b91297a0b51a",
-    "pepper-F_Silkscreen.gto": "faa1b79de20020b4206f6d5b375e9ae2eecfbeddaa234e252fca636d45993476",
-    "pepper-job.gbrjob": "b424d01edeecb4689b2e04f71f6c43adb788a5b1d04fbd87cd8d1582cea52f5a",
-    "pepper-NPTH.drl": "e3097104f0ff28ce3f3d63e60576c574868bf5e3122da233afc75076e8b091c9",
-    "pepper-PTH.drl": "70b065e27e246d386c653df2721aedbe8c9c52f8ff1b5d5face3f7a654951e01"
+    "pepper-B_Cu.gbl": "553f8586048403b7657e5e9416525a60d2f6a4cdabde49e8223379555c3d03df",
+    "pepper-B_Mask.gbs": "8c2d8e42dbef78db818bcc2f45a1c4d61cce8ac879d22488ff735eb250d5d498",
+    "pepper-B_Silkscreen.gbo": "c73cc24fa39cd0f569b71c5a9583793c55f36b3222218b17fc90f730ef97a8bd",
+    "pepper-Edge_Cuts.gm1": "b516a6d0b04da86c40791c7ae232a66530d8f508c6286424d9103ca6e8e0bc18",
+    "pepper-F_Cu.gtl": "096a79fa8c9464379b6a44ddf1b3ed48cf7c50d9f16518f47e45b1f2bd109eee",
+    "pepper-F_Mask.gts": "bbdda967956d9b2dc54011bc513d01947ebd3168fdd87cb993804e2d90c025f9",
+    "pepper-F_Silkscreen.gto": "f2ff8310009da5aa0aeb955415245d0379aefb6c1d1a4cf137a33815ac4a47f0",
+    "pepper-job.gbrjob": "2d41f8cacf4a213eae60b99f2e475bbc2336df68d64e7fe1222ba19bb9ede23e",
+    "pepper-NPTH.drl": "b99aec7f31a4df6299f12b09e0c3645df3ddc280502859b5ba1bf7fcbc9b5192",
+    "pepper-PTH.drl": "b772c0aca094c5dffe2bcf0f402faccaec48ac81cce572fa2a8e9e682aff5ba9"
   },
   "erc": 0,
   "drc_errors": 0,
-  "drc_warnings": 2,
+  "drc_warnings": 0,
   "unconnected": 0,
   "parity": 0,
   "PTH": {
     "0.3": 25,
-    "1.0": 6
+    "1.0": 4
   },
   "NPTH": {
     "2.2": 6,

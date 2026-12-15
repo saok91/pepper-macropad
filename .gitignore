@@ -28,6 +28,7 @@ fp-info-cache
 # 3D exports (case, plate, renders)
 # ==================================================
 *.stl
+!case/print/*.stl
 *.step
 *.stp
 *.wrl
@@ -71,3 +72,4 @@ desktop.ini
 
 # Python validation caches
 __pycache__/
+case/.layers/

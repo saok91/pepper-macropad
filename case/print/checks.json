@@ -1,0 +1,64 @@
+{
+  "pepper-base": {
+    "size_mm": [
+      86.2,
+      128.11,
+      26.6
+    ],
+    "triangles": 17754,
+    "volume_mm3": 66097.67,
+    "unpaired_edges": 0,
+    "reset": {
+      "diameter_mm": 3,
+      "inside_left_usb_mm": [
+        26.254525,
+        7.85328
+      ],
+      "stl_xy_mm": [
+        26.254525,
+        120.256345
+      ],
+      "floor_mm": 2.4
+    }
+  },
+  "test-switch": {
+    "size_mm": [
+      13.35,
+      28.0,
+      13.0
+    ],
+    "triangles": 300,
+    "volume_mm3": 2258.68,
+    "unpaired_edges": 0
+  },
+  "pepper-bezel": {
+    "size_mm": [
+      86.2,
+      128.11,
+      6.0
+    ],
+    "triangles": 956,
+    "volume_mm3": 8528.99,
+    "unpaired_edges": 0
+  },
+  "test-base": {
+    "size_mm": [
+      33.0,
+      24.0,
+      10.4
+    ],
+    "triangles": 1596,
+    "volume_mm3": 4275.26,
+    "unpaired_edges": 0
+  },
+  "test-bezel": {
+    "size_mm": [
+      33.0,
+      24.0,
+      6.0
+    ],
+    "triangles": 728,
+    "volume_mm3": 1525.93,
+    "unpaired_edges": 0
+  }
+}
