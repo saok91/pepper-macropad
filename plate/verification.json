@@ -17,8 +17,8 @@
     "H5",
     "H6"
   ],
-  "minimum_web_mm": 0.7,
-  "pcb_sha256": "68554df39aff99f352ad07554eb92a25d2ec406116af8ac1c33c00fdb9696982",
+  "minimum_web_mm": 1.5546,
+  "pcb_sha256": "45268a48f6a42f4a385276d299ea471a51baa43be24b880a3d5936ad3cd2a930",
   "sources": [
     "https://cdn.sparkfun.com/datasheets/Components/Switches/MX%20Series.pdf",
     "https://www.xemstudio.com/objects/cherry-mx-plate-mount-stabilizer-cutouts/"

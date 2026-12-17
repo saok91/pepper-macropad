@@ -3255,7 +3255,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MNP02:MNP_SW_Hotswap_Kailh_MX_2.00u_90deg"
+		(property "Footprint" "MNP02:MNP_SW_Hotswap_Kailh_MX_2.00u"
 			(at 78.74 137.16 0)
 			(effects
 				(font
@@ -3488,7 +3488,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MNP02:MNP_SW_Hotswap_Kailh_MX_2.00u_90deg"
+		(property "Footprint" "MNP02:MNP_SW_Hotswap_Kailh_MX_2.00u"
 			(at 78.74 99.06 0)
 			(effects
 				(font

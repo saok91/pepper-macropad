@@ -5,8 +5,8 @@
       128.11,
       26.6
     ],
-    "triangles": 17754,
-    "volume_mm3": 66097.67,
+    "triangles": 18274,
+    "volume_mm3": 67508.74,
     "unpaired_edges": 0,
     "reset": {
       "diameter_mm": 3,
@@ -19,6 +19,59 @@
         120.256345
       ],
       "floor_mm": 2.4
+    },
+    "usb": {
+      "size_mm": [
+        13,
+        8
+      ],
+      "centre_xz_mm": [
+        20.539524999999998,
+        14.8
+      ],
+      "cable_fit_tested": false
+    }
+  },
+  "pepper-open": {
+    "size_mm": [
+      86.2,
+      128.11,
+      24.6
+    ],
+    "triangles": 17674,
+    "volume_mm3": 67563.02,
+    "unpaired_edges": 0,
+    "usb": {
+      "size_mm": [
+        13,
+        8
+      ],
+      "centre_xz_mm": [
+        20.539524999999998,
+        14.8
+      ],
+      "cable_fit_tested": false
+    }
+  },
+  "test-usb": {
+    "size_mm": [
+      24.0,
+      8.0,
+      22.6
+    ],
+    "triangles": 488,
+    "volume_mm3": 2082.66,
+    "unpaired_edges": 0,
+    "usb": {
+      "size_mm": [
+        13,
+        8
+      ],
+      "centre_xz_mm": [
+        12,
+        14.8
+      ],
+      "cable_fit_tested": false
     }
   },
   "test-switch": {
@@ -27,7 +80,7 @@
       28.0,
       13.0
     ],
-    "triangles": 300,
+    "triangles": 356,
     "volume_mm3": 2258.68,
     "unpaired_edges": 0
   },
@@ -37,28 +90,99 @@
       128.11,
       6.0
     ],
-    "triangles": 956,
-    "volume_mm3": 8528.99,
+    "triangles": 2684,
+    "volume_mm3": 8687.36,
     "unpaired_edges": 0
+  },
+  "pepper-bezel-tape": {
+    "size_mm": [
+      86.2,
+      128.11,
+      6.0
+    ],
+    "triangles": 940,
+    "volume_mm3": 8676.99,
+    "unpaired_edges": 0
+  },
+  "spacer-5mm": {
+    "size_mm": [
+      4.4,
+      4.4,
+      5.0
+    ],
+    "triangles": 512,
+    "volume_mm3": 53.32,
+    "unpaired_edges": 0
+  },
+  "corner-cover": {
+    "size_mm": [
+      25.625,
+      23.125,
+      4.8
+    ],
+    "triangles": 252,
+    "volume_mm3": 1329.85,
+    "unpaired_edges": 0
+  },
+  "oled-foot": {
+    "size_mm": [
+      3.0,
+      3.0,
+      2.2
+    ],
+    "triangles": 12,
+    "volume_mm3": 19.8,
+    "unpaired_edges": 0
+  },
+  "open_top": {
+    "surface_mm": 24.6,
+    "pcb_surface_mm": 19.6,
+    "corner_tape_mm": 0.2,
+    "oled_thickness_assumed_mm": 2.4,
+    "oled_tape_total_mm": 0.4,
+    "oled_foot_mm": 2.2,
+    "min_plate_gap_mm": 0.25,
+    "physical_fit_tested": false
   },
   "test-base": {
     "size_mm": [
       33.0,
-      24.0,
-      10.4
+      58.0,
+      14.0
     ],
-    "triangles": 1596,
-    "volume_mm3": 4275.26,
+    "triangles": 2124,
+    "volume_mm3": 11342.51,
     "unpaired_edges": 0
   },
   "test-bezel": {
     "size_mm": [
       33.0,
-      24.0,
+      58.0,
       6.0
     ],
-    "triangles": 728,
-    "volume_mm3": 1525.93,
+    "triangles": 2328,
+    "volume_mm3": 2625.92,
     "unpaired_edges": 0
+  },
+  "hardware": {
+    "insert": "RX-M2x4",
+    "bore_mm": 3.2,
+    "depth_mm": 5.6,
+    "h6_spacer_to_sw17_courtyard_mm": 1.525,
+    "pcb_mounts": [
+      "H2",
+      "H3",
+      "H4",
+      "H5",
+      "H6"
+    ],
+    "pcb_screws": "5 x M2x16",
+    "lower_spacer_mm": 5,
+    "upper_spacer_mm": 3.5,
+    "detents": 4,
+    "snap_interference_mm": 0.24,
+    "bezel_screws": 0,
+    "stl_rim_checks": 10,
+    "physical_fit_tested": false
   }
 }

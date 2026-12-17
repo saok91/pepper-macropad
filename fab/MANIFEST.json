@@ -1,22 +1,22 @@
 {
   "status": "PROTOTYPE_WITH_ASSEMBLY_CONDITIONS",
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "source_sha256": {
-    "kicad\\pepper\\pepper.kicad_pcb": "68554df39aff99f352ad07554eb92a25d2ec406116af8ac1c33c00fdb9696982",
-    "kicad\\pepper\\pepper.kicad_pro": "d2cdb773d5acf9c23820e011ab1495b671387fe6c3ab5dc40d9b00057071ba61",
-    "kicad\\pepper\\pepper.kicad_sch": "5e6776874efc0ec16768a3a1bc2eef7b9318328d8d0908b7c4cb8582ea9adb98"
+    "kicad\\pepper\\pepper.kicad_pcb": "45268a48f6a42f4a385276d299ea471a51baa43be24b880a3d5936ad3cd2a930",
+    "kicad\\pepper\\pepper.kicad_pro": "b02327299983931fb77e739786e91b4fde4b61f6dd8eef8ace5c0e6e4ba66fd8",
+    "kicad\\pepper\\pepper.kicad_sch": "68767995c142830cb76729e6aa0e4750d174bd0a92006827907d79b7e83917da"
   },
   "files_sha256": {
-    "pepper-B_Cu.gbl": "553f8586048403b7657e5e9416525a60d2f6a4cdabde49e8223379555c3d03df",
-    "pepper-B_Mask.gbs": "8c2d8e42dbef78db818bcc2f45a1c4d61cce8ac879d22488ff735eb250d5d498",
-    "pepper-B_Silkscreen.gbo": "c73cc24fa39cd0f569b71c5a9583793c55f36b3222218b17fc90f730ef97a8bd",
-    "pepper-Edge_Cuts.gm1": "b516a6d0b04da86c40791c7ae232a66530d8f508c6286424d9103ca6e8e0bc18",
-    "pepper-F_Cu.gtl": "096a79fa8c9464379b6a44ddf1b3ed48cf7c50d9f16518f47e45b1f2bd109eee",
-    "pepper-F_Mask.gts": "bbdda967956d9b2dc54011bc513d01947ebd3168fdd87cb993804e2d90c025f9",
-    "pepper-F_Silkscreen.gto": "f2ff8310009da5aa0aeb955415245d0379aefb6c1d1a4cf137a33815ac4a47f0",
-    "pepper-job.gbrjob": "2d41f8cacf4a213eae60b99f2e475bbc2336df68d64e7fe1222ba19bb9ede23e",
-    "pepper-NPTH.drl": "b99aec7f31a4df6299f12b09e0c3645df3ddc280502859b5ba1bf7fcbc9b5192",
-    "pepper-PTH.drl": "b772c0aca094c5dffe2bcf0f402faccaec48ac81cce572fa2a8e9e682aff5ba9"
+    "pepper-B_Cu.gbl": "e07fa952da058a6b43187949c227751d6e463d771f8634f6957f73970fe5d286",
+    "pepper-B_Mask.gbs": "f9d464be772aa2e8c43187e76db1be258e4216865bb1f86450cbd50b0e697738",
+    "pepper-B_Silkscreen.gbo": "a573676675c7db929530a47fe84b821fde15fa5429e9439881a3c008283c5dff",
+    "pepper-Edge_Cuts.gm1": "6ec2c08a3e96830778b9a7d0ccb7b3fe1f21651ebbf45e7f6654e56cdd3d402c",
+    "pepper-F_Cu.gtl": "eddc99089059f7479ee34d6e90568f75e19089a9bdfb3d1e149703c9fc7bc171",
+    "pepper-F_Mask.gts": "12327e7aec65743ec5c085acec57838c22f4c675d0d9455ccbea95a0718d0b46",
+    "pepper-F_Silkscreen.gto": "c3a2adb3c639f5b1445acce89941cc6948dbac5edd80d72d93a4aab27102dd51",
+    "pepper-job.gbrjob": "12a16a6f4b98411bed645573bcba4c3b3e58a2802ff0d83a53db111755d383ec",
+    "pepper-NPTH.drl": "7fc0c9b6fd8eaf461814525c1a402af193599df347fb4b74b30e9f893c5babc9",
+    "pepper-PTH.drl": "b96529a62e5bc9d179579aa00da93fc472b2959433913a9eca7569fdffc8c234"
   },
   "erc": 0,
   "drc_errors": 0,

@@ -16,23 +16,24 @@ fps={prop(f,'Reference')[2]: f for f in children(r,'footprint')}
 X0,Y0=28.575,28.575; W,H=76.2,118.109625
 def position(ref):
     at=child(fps[ref],'at'); return float(at[1])-X0,float(at[2])-Y0
-def stab2u(joined=True):
+def stab2u():
     pieces=[box(-7,-7,7,7)]
     for sign in [-1,1]:
         c=11.9*sign
         pieces.extend([box(c-3.325,-5.53,c+3.325,6.77),box(c-1.5,6.77,c+1.5,7.97)])
-        if joined:
-            pieces.append(box(7,-4.73,8.575,5.97) if sign>0 else box(-8.575,-4.73,-7,5.97))
-        else:
-            pieces.append(box(c-4.2,-2.3,c+4.2,.5))
+        pieces.append(box(7,-4.73,8.575,5.97) if sign>0 else box(-8.575,-4.73,-7,5.97))
         pieces.append(box(c+3.325,-2.3,c+4.2,.5) if sign>0 else box(c-4.2,-2.3,c-3.325,.5))
     return unary_union(pieces)
 # Open notch removes metal above XIAO/antenna, including H1. Five supports remain.
 outline=Polygon([(25.925,0),(W,0),(W,H),(0,H),(0,23.425),(25.925,23.425)])
 cuts=[]; names=[]
 for i in range(1,18):
-    g=stab2u(joined=i==15) if i in (11,15,17) else box(-7,-7,7,7)
-    if i in (11,17): g=affinity.rotate(g,90,origin=(0,0))
+    g=stab2u() if i in (11,15,17) else box(-7,-7,7,7)
+    at=child(fps[f'SW{i}'],'at')
+    angle=float(at[3]) if len(at)>3 else 0
+    assert angle==(90 if i in (11,17) else 0)
+    # PCB and SVG use downward Y, hence the negative sign.
+    g=affinity.rotate(g,-angle,origin=(0,0))
     g=affinity.translate(g,*position(f'SW{i}'))
     cuts.extend(list(g.geoms) if g.geom_type=='MultiPolygon' else [g]); names.append(f'SW{i}')
 # Full OLED module clearance, 0.75 mm at each horizontal end.
@@ -45,11 +46,11 @@ for i,g in enumerate(allcuts):
     for other in allcuts[i+1:]: assert g.disjoint(other),'overlapping apertures'
 plate=outline.difference(unary_union(allcuts)); assert plate.geom_type=='Polygon' and plate.is_valid
 min_web=min([g.distance(outline.boundary) for g in allcuts]+[a.distance(b) for i,a in enumerate(allcuts) for b in allcuts[i+1:]])
-assert min_web>.699,min_web
-# All PCB switches face the same way: material must remain at both Y clip edges.
+assert min_web>=1.5,min_web
 for i in range(1,18):
     x,y=position(f'SW{i}')
-    assert plate.contains(Point(x,y-7.1)) and plate.contains(Point(x,y+7.1)),f'SW{i} clip support missing'
+    dx,dy=(7.1,0) if i in (11,17) else (0,7.1)
+    assert all(plate.contains(Point(x+s*dx,y+s*dy)) for s in (-1,1)),f'SW{i} clip support missing'
 def write_dxf(path,outline,polys,circles,height):
     lines=[]
     def pair(code,value): lines.extend([str(code),str(value)])
@@ -76,11 +77,15 @@ def write_svg(path,outline,polys,circles,w,h,labels=None):
     a.append('</svg>');path.write_text('\n'.join(a))
 write_dxf(P/'pepper-plate-1.5mm.dxf',outline,cuts,holes,H)
 write_svg(P/'pepper-plate-1.5mm.svg',outline,cuts,holes,W,H)
+# One-piece insulating plate replaces the separate corner cover. H1 stays unused.
+full_outline=box(0,0,W,H)
+write_dxf(P/'pepper-plate-full-1.5mm.dxf',full_outline,cuts,holes,H)
+write_svg(P/'pepper-plate-full-1.5mm.svg',full_outline,cuts,holes,W,H)
 write_svg(P/'preview-NOT-FOR-CUTTING.svg',outline,cuts,holes,W,H,[(f'SW{i}',position(f'SW{i}')) for i in range(1,18)])
 # Cheap physical fit test: 1u switch + horizontal/vertical 2u assemblies, nominal geometry.
 coupon_outline=box(0,0,66,50)
 coupon=[affinity.translate(box(-7,-7,7,7),12,13),affinity.translate(stab2u(),24,37)]
-coupon.extend(affinity.translate(affinity.rotate(g,90,origin=(0,0)),54,22) for g in stab2u(False).geoms)
+coupon.append(affinity.translate(affinity.rotate(stab2u(),-90,origin=(0,0)),54,22))
 assert all(coupon_outline.contains(g) for g in coupon)
 assert all(a.disjoint(b) for i,a in enumerate(coupon) for b in coupon[i+1:])
 write_dxf(P/'fit-coupon-1.5mm.dxf',coupon_outline,coupon,[],50)

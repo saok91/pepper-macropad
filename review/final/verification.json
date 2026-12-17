@@ -26,10 +26,11 @@
   "unconnected": 0,
   "parity": 0,
   "source_sha256": {
-    "kicad\\pepper\\pepper.kicad_pcb": "68554df39aff99f352ad07554eb92a25d2ec406116af8ac1c33c00fdb9696982",
-    "kicad\\pepper\\pepper.kicad_pro": "d2cdb773d5acf9c23820e011ab1495b671387fe6c3ab5dc40d9b00057071ba61",
-    "kicad\\pepper\\pepper.kicad_sch": "5e6776874efc0ec16768a3a1bc2eef7b9318328d8d0908b7c4cb8582ea9adb98"
+    "kicad\\pepper\\pepper.kicad_pcb": "45268a48f6a42f4a385276d299ea471a51baa43be24b880a3d5936ad3cd2a930",
+    "kicad\\pepper\\pepper.kicad_pro": "b02327299983931fb77e739786e91b4fde4b61f6dd8eef8ace5c0e6e4ba66fd8",
+    "kicad\\pepper\\pepper.kicad_sch": "68767995c142830cb76729e6aa0e4750d174bd0a92006827907d79b7e83917da"
   },
+  "vertical_2u": "SW11 and SW17 rotated 90 degrees CCW as viewed from front, centres unchanged",
   "oled_pullups": {
     "R1": "SDA to +3V3, 4.7k, 0805, DNP",
     "R2": "SCL to +3V3, 4.7k, 0805, DNP"

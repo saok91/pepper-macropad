@@ -53,7 +53,14 @@ for ref,f in old.items():
     dx=pcbnew.FromMM(-1.5) if ref=='J1' else 0
     for before,after in zip(f.Pads(),now.Pads()):
         assert before.GetNumber()==after.GetNumber()
-        if ref=='U1' and after.GetNumber() in ('32','33'):
+        if ref in ('SW11','SW17'):
+            assert now.GetPosition()==f.GetPosition() and now.GetOrientationDegrees()==90
+            assert now.GetFPID()==fps['SW15'].GetFPID()
+            pivot=now.GetPosition()
+            offset=before.GetPosition()-pivot
+            assert after.GetPosition()-pivot==pcbnew.VECTOR2I(offset.y,-offset.x)
+            assert after.GetOrientationDegrees()==90
+        elif ref=='U1' and after.GetNumber() in ('32','33'):
             x=45110445 if after.GetNumber()=='32' else 43110445
             assert (after.GetPosition().x,after.GetPosition().y)==(x,45036980)
         else:
@@ -70,6 +77,7 @@ assert not drc['unconnected_items'] and not drc['schematic_parity']
 assert not drc['violations'], drc['violations']
 hashes={str(p.relative_to(P)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (P/'kicad/pepper').glob('pepper.kicad_*') if p.suffix in ['.kicad_pcb','.kicad_sch','.kicad_pro']}
 result={'status':'PASS_WITH_ASSEMBLY_CONDITIONS','matrix':checks,'pad_geometry':'J1 shifted left 1.5 mm, U1 BAT/GND centered on Seeed Plus v1.1, J2 vertical SMD PH','erc':0,'drc_errors':0,'drc_warnings':0,'unconnected':0,'parity':0,'source_sha256':hashes}
+result['vertical_2u']='SW11 and SW17 rotated 90 degrees CCW as viewed from front, centres unchanged'
 result['oled_pullups']={'R1':'SDA to +3V3, 4.7k, 0805, DNP','R2':'SCL to +3V3, 4.7k, 0805, DNP'}
 result['decoupling']={'C1':'1uF BAT-GND','C2':'100nF +3V3-GND; ground via','C3':'4.7uF +3V3-GND','package':'0805 X5R/X7R >=10V; fitted'}
 (out/'verification.json').write_text(json.dumps(result,indent=2)+'\n')

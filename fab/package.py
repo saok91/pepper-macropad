@@ -29,18 +29,26 @@ npth = drill_counts(SRC/'pepper-NPTH.drl')
 assert pth == {'0.3':25,'1.0':4}, pth
 assert npth == {'2.2':6,'3.05':34,'4.0':17}, npth
 copper=(SRC/'pepper-B_Cu.gbl').read_text()
+# Check actual drill and copper coordinates for both rotated hot-swap sockets.
+holes=(SRC/'pepper-NPTH.drl').read_text().splitlines()
+for drill in ('X90.17Y-86.995','X92.71Y-93.345','X90.17Y-125.095','X92.71Y-131.445'):
+    assert drill in holes,drill
+for pad in ('X92710000Y-96620000','X90170000Y-83693000',
+            'X92710000Y-134720000','X90170000Y-121793000'):
+    assert pad+'D03*' in copper,pad
 for flash in ('X45110445Y-45036980D03*','X43110445Y-45036980D03*',
               'X84000000Y-39000000D03*','X86000000Y-39000000D03*',
               'X81600000Y-41250000D03*','X88400000Y-41250000D03*'):
     assert flash in copper,flash
 assert not verified['drc_warnings']
-manifest = {'status':'PROTOTYPE_WITH_ASSEMBLY_CONDITIONS','date':'2026-12-16',
+manifest = {'status':'PROTOTYPE_WITH_ASSEMBLY_CONDITIONS','date':'2026-12-17',
     'source_sha256':verified['source_sha256'],
     'files_sha256':{p.name:sha(p) for p in files},
     'erc':verified['erc'],'drc_errors':verified['drc_errors'],
     'drc_warnings':verified['drc_warnings'],'unconnected':verified['unconnected'],
     'parity':verified['parity'],'PTH':pth,'NPTH':npth}
-readme = '''PEPPER - PROTOTYPE ONLY - 2026-12-16
+readme = '''PEPPER - PROTOTYPE ONLY - 2026-12-17
+R2: SW11/SW17 rotated 90 degrees CCW from front. Use joined vertical 2u plate.
 2-layer FR4 PCB, 1.6 mm thick; 76.2 x 118.109625 mm.
 Track/space 0.2/0.2 mm, min drill 0.3 mm, via 0.6 mm, copper-edge 0.5 mm.
 Both-side solder mask and silkscreen. Confirm process with fabricator.
@@ -56,7 +64,7 @@ Physical component fit, plate coupon and hardware/RF validation required.
 See project docs/assembly.md, review/README.md and plate/README.md.
 This is not a production release or a claim of physically tested hardware.
 '''
-archive = OUT/'pepper-prototype-2026-12-16.zip'
+archive = OUT/'pepper-prototype-2026-12-17-r2.zip'
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
     for p in files: z.write(p,p.name)
     z.writestr('MANIFEST.json',json.dumps(manifest,indent=2)+'\n')
@@ -66,7 +74,28 @@ with zipfile.ZipFile(archive) as z:
     for p in files: assert hashlib.sha256(z.read(p.name)).hexdigest() == sha(p)
 (OUT/'MANIFEST.json').write_text(json.dumps(manifest,indent=2)+'\n')
 (SRC/'READ-ME-FIRST.txt').write_text(readme)
-result = {'status':'PASS','archive':archive.name,'archive_sha256':sha(archive),
+# Keep the upload limited to the seven production layers and two NC drills.
+esys = OUT/'pepper-esys-2026-12-17-r2.zip'
+upload = {
+    'G_Pepper.GTL': 'pepper-F_Cu.gtl',
+    'G_Pepper.GBL': 'pepper-B_Cu.gbl',
+    'G_Pepper.GTS': 'pepper-F_Mask.gts',
+    'G_Pepper.GBS': 'pepper-B_Mask.gbs',
+    'G_Pepper.GTO': 'pepper-F_Silkscreen.gto',
+    'G_Pepper.GBO': 'pepper-B_Silkscreen.gbo',
+    'G_Pepper.GKO': 'pepper-Edge_Cuts.gm1',
+    'Pepper-PTH.TXT': 'pepper-PTH.drl',
+    'Pepper-NPTH.TXT': 'pepper-NPTH.drl',
+}
+with zipfile.ZipFile(esys, 'w', zipfile.ZIP_DEFLATED) as z:
+    for name, src in upload.items():
+        z.write(SRC/src, name)
+with zipfile.ZipFile(esys) as z:
+    assert z.testzip() is None and z.namelist() == list(upload)
+    for name, src in upload.items():
+        assert hashlib.sha256(z.read(name)).hexdigest() == manifest['files_sha256'][src]
+result = {'esys_archive':esys.name, 'esys_sha256':sha(esys), 'esys_files':len(upload),
+    'status':'PASS','archive':archive.name,'archive_sha256':sha(archive),
     'verified_export_files':len(files),'PTH':pth,'NPTH':npth,
     'limitation':'Archive integrity and drill counts checked; factory CAM/physical tests not performed.'}
 (OUT/'package_checks.json').write_text(json.dumps(result,indent=2)+'\n')

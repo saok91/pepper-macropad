@@ -30,7 +30,8 @@ for idx,part in enumerate(('base','bezel')):
         d[ok] = -z[ok]
         light = .67 + .44*np.dot(n/np.linalg.norm(n),[-.48,-.38,-.79])
         canvas[y0:y1,x0:x1][ok] = np.array(([47,139,125],[221,120,67])[idx])*light
-im = Image.fromarray(canvas)
+# Undo the horizontal reflection of the raster projection without swapping parts.
+im = Image.fromarray(canvas.reshape(1560,2,1400,3)[:,:,::-1,:].reshape(canvas.shape))
 draw = ImageDraw.Draw(im)
 font = ImageFont.truetype('arialbd.ttf',52)
 for x,t in [(90,'01   /   PEPPER     BASE'),(1460,'02   /   BEZEL')]:

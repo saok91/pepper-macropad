@@ -8,6 +8,8 @@
     "5 mounting hole centres",
     "coupon geometry"
   ],
-  "dxf_sha256": "f129ec9ad2fb3e3eacc3062352f634c3b8a6e4fb0ab53a97041b84b8dbeaf4e0",
+  "vertical_2u": "SW11/SW17 joined, rotated 90 degrees, coupon matches",
+  "full_dxf_sha256": "5b891dfe1f92260567b59f2cb4be7048b8f6cef81ae1d3cf308de8d0d2988c1f",
+  "dxf_sha256": "010fc91051d253cc36d1706a0e46bdff02dd38407747f7d2e685af91bcd23734",
   "physical_fit_tested": false
 }

@@ -8,7 +8,7 @@ from shapely.geometry import Point,box
 import sys
 sys.path.insert(0,str(out.parents[1]/'plate'))
 from check_plate import material
-from build import rx,ry
+from build import rx,ry,port_x
 
 gold=(231,169,61)
 dark=(34,43,48)
@@ -41,6 +41,9 @@ def wire(points,c,r=.56):
             face(c,a+p,b+p,b+q,a+q)
 def base():
     shell('base',[27,77,66])
+    for x,y in mounts[1:]:
+        disc(x,y,1.8,9,4,gold,1)
+        disc(x,y,2.2,14,5,white,1.2)
     slider()
     for y in [sy-2.5,sy,sy+2.5]:block(69.7,y,7.5,4.4,.65,.55,gold)
     # Pouch and insulated lead exit.
@@ -55,17 +58,39 @@ def base():
     wire([(69,35.5,7.5),(65,35.5,7),(63,33,6),(62,23,5),(58,20,5),(55.425,17,6),(55.425,12.675,9.5)],red)
     wire([(39,54,6),(40,49,6),(44,47,6),(56,46,5),(60,42,5),(60,25,5),(57.425,21,5),(57.425,12.675,9.5)],(20,25,30))
     block(56.425,12.675,11.5,4,4.5,4.2,white)
-def board():
+def usb_socket():
+    # Illustrative cross-section, axis normal to the USB wall.
+    mouth=-.55972
+    def profile(r):
+        return box(-2.9,-.01,2.9,.01).buffer(r,quad_segs=12)
+    for outline,offset,length,color in [
+        (profile(1.59)-profile(1.35),0,7.35,(192,199,196)),
+        (profile(1.35),5,2.35,dark),
+        (box(-3.2,-.32,3.2,.32),.75,4.25,dark)]:
+        start=len(meshes[color])
+        slab(outline,0,length,color)
+        for i in range(start,len(meshes[color])):
+            meshes[color][i]=[(port_x+a,mouth+offset+c,-3.2-b) for a,b,c in meshes[color][i]]
+
+def switch_xy(i,dx,dy):
+    x,y=switches[i-1]
+    return (x+dy,y-dx) if i in (11,17) else (x+dx,y+dy)
+
+def switch_block(i,dx,dy,z,w,d,h,c):
+    if i in (11,17): w,d=d,w
+    block(*switch_xy(i,dx,dy),z,w,d,h,c)
+
+def board(flush=False):
     drills=[Point(x,y).buffer(1.1) for x,y in mounts]
-    for x,y in switches:
+    for i in range(1,18):
         for dx,dy,r in [(0,0,2),(-3.81,-2.54,1.525),(2.54,-5.08,1.525)]:
-            drills.append(Point(x+dx,y+dy).buffer(r,quad_segs=9))
-        block(x-.6,y-3.85,-1.2,11.3,3.9,2.4,dark)
-        block(x-4.1,y-2.6,-1.2,4,3.7,2.4,dark)
+            drills.append(Point(*switch_xy(i,dx,dy)).buffer(r,quad_segs=9))
+        switch_block(i,-.6,-3.85,-1.2,11.3,3.9,2.4,dark)
+        switch_block(i,-4.1,-2.6,-1.2,4,3.7,2.4,dark)
         for dx,dy in [(-7.085,-2.54),(5.842,-5.08)]:
-            block(x+dx,y+dy,-.27,2.55,2.5,.54,gold)
+            switch_block(i,dx,dy,-.27,2.55,2.5,.54,gold)
         for dx,dy in [(-3.81,-2.54),(2.54,-5.08)]:
-            disc(x+dx,y+dy,1.48,-2.52,.1,gold,.78)
+            disc(*switch_xy(i,dx,dy),1.48,-2.52,.1,gold,.78)
     slab(box(0,0,W,H)-s.union_all(drills),0,1.6,green)
     for i in range(1,18):
         x,y=pos(f'D{i}')
@@ -75,9 +100,9 @@ def board():
         x,y=pos(name)
         block(x,y,-.65,2,1.25,1.3,(189,153,95))
     x,y=pos('U1')
-    block(x,y,-.7,17.8,21,1.4,(26,49,62))
+    block(x,y,-.8,17.8,21,1.6,(26,49,62))
     block(x,y+1,-2.1,11,10,1.4,(175,185,188))
-    block(x+.0064,y-8.31372,-3,9,7.35,3.2,(192,199,196))
+    usb_socket()
     block(rx,ry,-1.62,1.6,2.6,.44,(203,195,163))
     disc(rx,ry,.5,-1.93,.09,(240,116,43))
     block(x+1.804725,y+9.402401,-1.92,3.2,1.6,1.04,(197,203,202))
@@ -90,15 +115,18 @@ def board():
     for dx in [-1,1]:block(jx+dx,jy+1.75,-3.2,.5,.5,4.4,gold)
     for j in range(4):
         y=11.425+2.54*(j-1.5)
-        block(32.425,y,5.65,2.5,2.5,8.1,dark)
-        block(32.425,y,9.73,1.2,1.2,.12,gold)
+        if flush:
+            block(32.425,y,3.55,.55,.55,3.9,gold)
+        else:
+            block(32.425,y,5.65,2.5,2.5,8.1,dark)
+            block(32.425,y,9.73,1.2,1.2,.12,gold)
         disc(32.425,y,.85,-1.1,1.1,(182,187,190))
 
 def plate():
     slab(s.affinity.affine_transform(material,[1,0,0,-1,0,H]),0,1.5,(174,186,188))
     for x,y in mounts[1:]:
         disc(x,y,2,-7,3.5,white,1.1)
-        disc(x,y,1,3,12,(128,140,145))
+        disc(x,y,1,-1,16,(128,140,145))
         disc(x,y,1.95,15,1.3,(178,185,188))
         block(x,y,16.31,2.4,.4,.06,dark)
         block(x,y,16.31,.4,2.4,.06,dark)
@@ -110,7 +138,7 @@ def mx():
         block(x,y,6.35,10,10,.9,(117,138,138))
         for w,h in [(4.2,1.35),(1.35,4.2)]:block(x,y,8.25,w,h,3.7,(226,48,46))
         disc(x,y,1.9,-5,3,dark)
-        for dx,dy in [(-3.81,-2.54),(2.54,-5.08)]:block(x+dx,y+dy,-3.7,.6,.35,4,gold)
+        for dx,dy in [(-3.81,-2.54),(2.54,-5.08)]:switch_block(i,dx,dy,-3.7,.6,.35,4,gold)
         if i in (11,15,17):
             dx,dy=(11.9,0) if i==15 else (0,11.9)
             for k in (-1,1):

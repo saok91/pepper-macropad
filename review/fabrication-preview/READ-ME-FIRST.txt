@@ -1,4 +1,5 @@
-PEPPER - PROTOTYPE ONLY - 2026-12-16
+PEPPER - PROTOTYPE ONLY - 2026-12-17
+R2: SW11/SW17 rotated 90 degrees CCW from front. Use joined vertical 2u plate.
 2-layer FR4 PCB, 1.6 mm thick; 76.2 x 118.109625 mm.
 Track/space 0.2/0.2 mm, min drill 0.3 mm, via 0.6 mm, copper-edge 0.5 mm.
 Both-side solder mask and silkscreen. Confirm process with fabricator.

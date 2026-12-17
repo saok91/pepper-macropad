@@ -72,9 +72,15 @@ usb=project(xy(m['USB1']))
 assert child(m['USB1'],'at')[3]=='180'
 assert any(np.allclose(xy(l,'end'),[-7.35,4.5]) for l in children(m['USB1'],'fp_line'))
 mouth=usb-[0,7.35]
-assert mouth[1]<28.575 and abs(mouth[0]-xy(u)[0])+4.5<10
+assert mouth[1]<28.575
 reset=project(xy(m['K1']))-28.575+5
 case=json.loads((root/'case/print/checks.json').read_text())
+for model in ('pepper-base','pepper-open'):
+    opening=case[model]['usb']
+    cx,cz=opening['centre_xz_mm']
+    width,height=opening['size_mm']
+    assert abs(cx-(mouth[0]-28.575+5))<.001
+    assert width>=12 and height>=7 and 28.575-mouth[1]<1.25
 assert np.allclose(reset,case['pepper-base']['reset']['inside_left_usb_mm'])
 report=dict(seeed_pcb_sha256=digest,units='mm',pin_fields=['module','carrier','carrier_minus_module_xy'],pins=results,
     antenna_center=ant.round(6).tolist(),antenna_with_pads_and_pour=np.round(antenna.bounds,6).tolist(),

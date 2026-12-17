@@ -3,7 +3,7 @@ from collections import defaultdict
 import mitsuba as mi
 from PIL import Image,ImageFont,ImageDraw
 import numpy as np
-from build import out, pos, W,H,sx,sy
+from build import out, pos, W,H,sx,sy,x_offset,plate_top,oled_support,oled_tape
 from shapely.geometry import box
 from math import sin,cos,radians
 import sys
@@ -23,8 +23,8 @@ def rect(x,y,w,h,r,z,col):
 def shell(name,color):
     raw=(out/f'pepper-{name}.stl').read_bytes()
     m=np.ndarray((len(raw[84:])//50,3,3),'<f4',raw,96,(50,12,4)).astype(float)
-    m[:,:,0]-=5
-    if name=='base':
+    m[:,:,0]-=x_offset
+    if name in ('base','open'):
         m[:,:,1]=H+5-m[:,:,1]
     else:
         m[:,:,1]-=5
@@ -45,19 +45,24 @@ def slider():
     for j in range(-2,3):block(sx+5.15,sy+1.6+j*.61,7.5,.15,.25,2.85,[240,165,83])
 cyan=[161,247,254]
 ox,oy=pos('J1')
-def oled():
-    block(ox,oy,27.7,38,11.9,2.6,[33,43,47])
-    block(ox+2,oy,29.15,28,10,.3,[8,17,26])
+def oled(flush=False):
+    z=plate_top if flush else 29.3
+    block(ox,oy,z-1.8,38,12,1.2,[33,43,47])
+    block(ox+1,oy,z-.6,30,11.8,1.2,[8,17,26])
+    if flush:
+        for dx in (-13,15):
+            for dy in (-3,3):
+                block(ox+dx,oy+dy,19.6+(oled_support+oled_tape)/2,3,3,oled_support,[31,85,73])
     def indicator(x,y,w,h,filled):
-        if filled:rect(x,y,w,h,.1,29.36,cyan)
+        if filled:rect(x,y,w,h,.1,z+.02,cyan)
         else:
             for sign in (-1,1):
-                rect(x,y+sign*(h/2-.085),w,.17,.07,29.36,cyan)
-                rect(x+sign*(w/2-.085),y,.17,h-.34,.07,29.36,cyan)
+                rect(x,y+sign*(h/2-.085),w,.17,.07,z+.02,cyan)
+                rect(x+sign*(w/2-.085),y,.17,h-.34,.07,z+.02,cyan)
     for k in range(20):
-        if k not in (7,15,17):indicator(ox-9.2+3.6*(k%4),oy-2.6+1.3*(k//4),3,1,k==10)
-    for j in [0,1]:indicator(ox+9,oy-1.6+j*3,5.6,1.65,j)
-    for j in range(4):rect(ox-17,oy-3.81+j*2.54,1.45,1.45,.67,29.5,[145,154,146])
+        if k not in (7,15,17):indicator(ox-10+3.6*(k%4),oy-3.08+(k//4),3,.83,k==10)
+    for j in [0,1]:indicator(ox+7,oy-2.4+j*2.6,5.6,1.65,j)
+    for j in range(4):rect(ox-17.5,oy-3.81+j*2.54,1.45,1.45,.67,z-1.05,[145,154,146])
 labels=['Num','/','×','−','7','8','9','4','5','6','+','1','2','3','0','.','Enter']
 palette=np.array([[195,231,188],[154,211,162],[105,187,139],[61,151,115],[36,115,95]])
 def key(i,stem=True):
@@ -108,12 +113,34 @@ def add_meshes(scene):
         params.update()
         scene[f'mesh{j}']=shape
 if __name__=='__main__':
-    shell('base',[27,77,66])
-    shell('bezel',[49,113,91])
+    # Reuse the assembly meshes and the actual DXF openings for exposed views.
+    sys.modules['render']=sys.modules[__name__]
+    from exploded import board,slab,disc,mounts,material,s
+    view=sys.argv[3] if len(sys.argv)>3 else 'assembled'
+    assert view in ('assembled','open','uncovered','usb')
+    board(flush=view=='open')
+    for c,ts in meshes.items():
+        meshes[c]=(np.array(ts)+[0,0,18]).tolist()
+    shell('open' if view=='open' else 'base',[27,77,66])
+    if view in ('assembled','usb'):
+        shell('bezel',[49,113,91])
     slider()
-    oled()
-    block(W/2,H/2,24,76.2,H,1.5,[60,69,67])
-    for i in range(1,18):key(i)
+    if view=='open':
+        raw=(out/'corner-cover.stl').read_bytes()
+        cover=np.ndarray(((len(raw)-84)//50,3,3),'<f4',raw,96,(50,12,4)).astype(float)
+        cover[:,:,2]=plate_top-cover[:,:,2]
+        meshes[(49,113,91)].extend(cover)
+    oled(flush=view=='open')
+    slab(s.affinity.affine_transform(material,[1,0,0,-1,0,H]),23.1,1.5,(154,166,171))
+    for x,y in mounts[1:]:
+        disc(x,y,2,19.6,3.5,(227,225,212),1.1)
+        disc(x,y,1.95,24.6,1.3,(164,174,179))
+        for w,h in [(2.3,.38),(.38,2.3)]:
+            block(x,y,25.91,w,h,.03,(36,43,48))
+    for i in range(1,18):
+        x,y=pos(f'SW{i}')
+        block(x,y,23.5,13.8,13.8,4,[30,33,34])
+        key(i)
     n=int(sys.argv[1]) if len(sys.argv)>1 else 1500
     spp=int(sys.argv[2]) if len(sys.argv)>2 else 192
     scene={'type':'scene','integrator':dict(type='path',max_depth=4),
@@ -121,8 +148,12 @@ if __name__=='__main__':
                          film=dict(type='hdrfilm',width=n,height=int(n*.93)),sampler=dict(type='independent',sample_count=spp)),
            'ambient':dict(type='constant',radiance=rgb([.42,.45,.5])),
            'desk':dict(type='rectangle',to_world=T.translate([0,0,-.08])@T.scale(3000),bsdf=matte([223,219,207]))}
+    if view=='usb':
+        scene['sensor']['to_world']=T.look_at(origin=[36,122,42],target=[22,2,16],up=[0,0,1])
+        scene['sensor']['film']['height']=int(n*.62)
+        scene['port_light']=dict(type='point',position=[10,105,24],intensity=rgb([8500]*3))
     for j,(loc,size,power) in enumerate([([-120,-155,260],145,3.3),([164,80,170],90,2.4)]):
         scene[f'light{j}']=dict(type='rectangle',to_world=T.look_at(origin=loc,target=[38,-60,0],up=[0,0,1])@T.scale(size),emitter=dict(type='area',radiance=rgb([power]*3)))
     add_meshes(scene)
     render=mi.render(mi.load_dict(scene))
-    mi.util.write_bitmap(str(out.parent/('check.png' if n<1000 else 'assembled.png')),render)
+    mi.util.write_bitmap(str(out.parent/(view+'.png')),render)
