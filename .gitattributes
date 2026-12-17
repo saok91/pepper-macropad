@@ -1,0 +1,8 @@
+# Keep the checkout byte-for-byte compatible with KiCad and DXF verification.
+*.kicad_pcb text eol=crlf
+*.kicad_sch text eol=crlf
+*.kicad_pro text eol=lf
+*.dxf text eol=crlf
+*.stl binary
+*.zip binary
+*.pdf binary

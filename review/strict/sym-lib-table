@@ -1,2 +1,0 @@
-(sym_lib_table (version 7)
- (lib (name "Seeed XIAO Plus")(type "KiCad")(uri "${KIPRJMOD}/pepper.kicad_sym")(options "")(descr "Project-local XIAO symbol; regulator pin type corrected")))

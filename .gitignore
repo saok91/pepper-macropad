@@ -12,12 +12,22 @@ _autosave-*
 # ==================================================
 fp-info-cache
 *.kicad_prl
-*.kicad_dru
+~*.lck
+*.kicad_pcb-bak
+*.kicad_sch-bak
 
 # ==================================================
 # Fabrication outputs (ignored by default)
 # ==================================================
 *.gbr
+*.gtl
+*.gbl
+*.gts
+*.gbs
+*.gto
+*.gbo
+*.gm1
+*.gko
 *.gbrjob
 *.drl
 *.pos
@@ -37,13 +47,12 @@ fp-info-cache
 # ==================================================
 # Allow committed fabrication files in /fab
 # ==================================================
-# !fab/**
-# !fab/**/*.gbr
-# !fab/**/*.gbrjob
-# !fab/**/*.drl
-# !fab/**/*.pos
-# !fab/**/*.rpt
-# !fab/**/*.zip
+!/fab/pepper-esys.zip
+!/fab/pepper-prototype.zip
+/fab/.export-*/
+/review/fabrication-preview/
+/review/strict/
+/kicad/preview-3d/
 
 # ==================================================
 # BOM / exports
@@ -72,4 +81,6 @@ desktop.ini
 
 # Python validation caches
 __pycache__/
+*.py[cod]
+.venv/
 case/.layers/

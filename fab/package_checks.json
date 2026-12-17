@@ -1,10 +1,10 @@
 {
-  "esys_archive": "pepper-esys-2026-12-17-r2.zip",
-  "esys_sha256": "4599163e1de8cc0baf53dcf12c5e4e58d93629bce47e8c8703e3bcb8aec08522",
+  "esys_archive": "pepper-esys.zip",
+  "esys_sha256": "a3dc5ce80eea490054550537a63c37282bab6041bdef46e1c29b44e22c908864",
   "esys_files": 9,
   "status": "PASS",
-  "archive": "pepper-prototype-2026-12-17-r2.zip",
-  "archive_sha256": "ef4913c383ae6e34db4465b26e8f18774853d635d072a7d7300c2893fbd2ee79",
+  "archive": "pepper-prototype.zip",
+  "archive_sha256": "01dea74dc0022b6efdddd4ae46616f7d31d38db181d57f808cd44ade495d84e9",
   "verified_export_files": 10,
   "PTH": {
     "0.3": 25,

@@ -7,16 +7,16 @@
     "kicad\\pepper\\pepper.kicad_sch": "68767995c142830cb76729e6aa0e4750d174bd0a92006827907d79b7e83917da"
   },
   "files_sha256": {
-    "pepper-B_Cu.gbl": "e07fa952da058a6b43187949c227751d6e463d771f8634f6957f73970fe5d286",
-    "pepper-B_Mask.gbs": "f9d464be772aa2e8c43187e76db1be258e4216865bb1f86450cbd50b0e697738",
-    "pepper-B_Silkscreen.gbo": "a573676675c7db929530a47fe84b821fde15fa5429e9439881a3c008283c5dff",
-    "pepper-Edge_Cuts.gm1": "6ec2c08a3e96830778b9a7d0ccb7b3fe1f21651ebbf45e7f6654e56cdd3d402c",
-    "pepper-F_Cu.gtl": "eddc99089059f7479ee34d6e90568f75e19089a9bdfb3d1e149703c9fc7bc171",
-    "pepper-F_Mask.gts": "12327e7aec65743ec5c085acec57838c22f4c675d0d9455ccbea95a0718d0b46",
-    "pepper-F_Silkscreen.gto": "c3a2adb3c639f5b1445acce89941cc6948dbac5edd80d72d93a4aab27102dd51",
-    "pepper-job.gbrjob": "12a16a6f4b98411bed645573bcba4c3b3e58a2802ff0d83a53db111755d383ec",
-    "pepper-NPTH.drl": "7fc0c9b6fd8eaf461814525c1a402af193599df347fb4b74b30e9f893c5babc9",
-    "pepper-PTH.drl": "b96529a62e5bc9d179579aa00da93fc472b2959433913a9eca7569fdffc8c234"
+    "pepper-B_Cu.gbl": "85ead5f416dd7fc7df230bc2a7736ecc0946072afd6a7d80b70a1b905f79d1ed",
+    "pepper-B_Mask.gbs": "56c822481d3c9bcff67b51df7f3042b7ccd3e8b999e47a39494635e6663e12c3",
+    "pepper-B_Silkscreen.gbo": "ad00ac69838f6bcad36c2bfb93c00b37d991ffd501410974b0490ef5f42c2d90",
+    "pepper-Edge_Cuts.gm1": "ba51698ced7071c491af3e32928b76c1e444032c943acedce73d069e43705f4e",
+    "pepper-F_Cu.gtl": "46fcd1f097bf67d27bdcce79325c2dd5ca635744326e16832012dbcc5036a8b8",
+    "pepper-F_Mask.gts": "ac1f9683e94ec8002635e76bc14bed29bb13cd6123f6be70a2895badf1d38581",
+    "pepper-F_Silkscreen.gto": "7ee92caa6bc0f93ecfa3592f5f6ff9ad20765e708835cc02ab6862e6128b253e",
+    "pepper-job.gbrjob": "84db98f9215762b6edd1a672c508c22c7143b182f1123a8f014b00bf8f63ae92",
+    "pepper-NPTH.drl": "8a6f3fd88907b500202f377357132d1095b9b2658e6ea2c898f6e78ea12e14c2",
+    "pepper-PTH.drl": "7ac855f37391a47f0964b3871fe7cfb2f2da1f6bdc7d647c982ef8e19a0bdb8e"
   },
   "erc": 0,
   "drc_errors": 0,

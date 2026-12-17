@@ -1,14 +1,22 @@
 """Package the verified prototype exports; never silently package a changed PCB."""
 from pathlib import Path
-import hashlib, json, zipfile, re
+import hashlib, json, zipfile, re, subprocess, tempfile, shutil, os
+from datetime import date
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT/'fab'
-SRC = ROOT/'review/fabrication-preview'
+# Export from the checked board each time. Never reuse stale Gerbers.
+cli = os.getenv('KICAD_CLI') or shutil.which('kicad-cli') or 'C:/Program Files/KiCad/10.0/bin/kicad-cli.exe'
+board = ROOT/'kicad/pepper/pepper.kicad_pcb'
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 verified = json.loads((ROOT/'review/final/verification.json').read_text())
 for path, digest in verified['source_sha256'].items():
     assert sha(ROOT/path) == digest, f'Source changed since checks: {path}'
+staging = tempfile.TemporaryDirectory(dir=OUT, prefix='.export-')
+SRC = Path(staging.name)
+for args in (['gerbers','-l','F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts','--subtract-soldermask'],
+             ['drill','--excellon-separate-th']):
+    subprocess.run([cli,'pcb','export',*args,'-o',str(SRC)+os.sep,str(board)],check=True)
 extensions = {'.gbl','.gbs','.gbo','.gm1','.gtl','.gts','.gto','.gbrjob','.drl'}
 files = sorted(p for p in SRC.iterdir() if p.suffix in extensions)
 assert len(files) == 10
@@ -41,14 +49,14 @@ for flash in ('X45110445Y-45036980D03*','X43110445Y-45036980D03*',
               'X81600000Y-41250000D03*','X88400000Y-41250000D03*'):
     assert flash in copper,flash
 assert not verified['drc_warnings']
-manifest = {'status':'PROTOTYPE_WITH_ASSEMBLY_CONDITIONS','date':'2026-12-17',
+manifest = {'status':'PROTOTYPE_WITH_ASSEMBLY_CONDITIONS','date':date.today().isoformat(),
     'source_sha256':verified['source_sha256'],
     'files_sha256':{p.name:sha(p) for p in files},
     'erc':verified['erc'],'drc_errors':verified['drc_errors'],
     'drc_warnings':verified['drc_warnings'],'unconnected':verified['unconnected'],
     'parity':verified['parity'],'PTH':pth,'NPTH':npth}
-readme = '''PEPPER - PROTOTYPE ONLY - 2026-12-17
-R2: SW11/SW17 rotated 90 degrees CCW from front. Use joined vertical 2u plate.
+readme = '''PEPPER - PROTOTYPE ONLY
+SW11/SW17 rotated 90 degrees CCW from front. Use joined vertical 2u plate.
 2-layer FR4 PCB, 1.6 mm thick; 76.2 x 118.109625 mm.
 Track/space 0.2/0.2 mm, min drill 0.3 mm, via 0.6 mm, copper-edge 0.5 mm.
 Both-side solder mask and silkscreen. Confirm process with fabricator.
@@ -64,7 +72,7 @@ Physical component fit, plate coupon and hardware/RF validation required.
 See project docs/assembly.md, review/README.md and plate/README.md.
 This is not a production release or a claim of physically tested hardware.
 '''
-archive = OUT/'pepper-prototype-2026-12-17-r2.zip'
+archive = OUT/'pepper-prototype.zip'
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
     for p in files: z.write(p,p.name)
     z.writestr('MANIFEST.json',json.dumps(manifest,indent=2)+'\n')
@@ -73,9 +81,9 @@ with zipfile.ZipFile(archive) as z:
     assert z.testzip() is None
     for p in files: assert hashlib.sha256(z.read(p.name)).hexdigest() == sha(p)
 (OUT/'MANIFEST.json').write_text(json.dumps(manifest,indent=2)+'\n')
-(SRC/'READ-ME-FIRST.txt').write_text(readme)
+
 # Keep the upload limited to the seven production layers and two NC drills.
-esys = OUT/'pepper-esys-2026-12-17-r2.zip'
+esys = OUT/'pepper-esys.zip'
 upload = {
     'G_Pepper.GTL': 'pepper-F_Cu.gtl',
     'G_Pepper.GBL': 'pepper-B_Cu.gbl',
@@ -99,4 +107,5 @@ result = {'esys_archive':esys.name, 'esys_sha256':sha(esys), 'esys_files':len(up
     'verified_export_files':len(files),'PTH':pth,'NPTH':npth,
     'limitation':'Archive integrity and drill counts checked; factory CAM/physical tests not performed.'}
 (OUT/'package_checks.json').write_text(json.dumps(result,indent=2)+'\n')
+staging.cleanup()
 print(json.dumps(result,indent=2))

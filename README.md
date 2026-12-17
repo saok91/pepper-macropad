@@ -5,26 +5,32 @@ This repository contains the **source design files** for **pepper**, a custom me
 ## Repository Contents
 
 ### Source files (tracked)
-These files are the **source of truth** for the design and are version-controlled:
+Use stable filenames for current files. Keep superseded designs in Git history. Retain separate files for distinct fabrication formats and undecided design options.
 
 - `kicad/pepper/pepper.kicad_sch` – Schematic
 - `kicad/pepper/pepper.kicad_pcb` – PCB layout
 - `kicad/pepper/pepper.kicad_pro` – KiCad project configuration
-- [Printable enclosure](case/README.md) and [board review](review/second-pass.md)
+- [Printable enclosure](case/README.md) and [board review](review/README.md)
 - `plate/` – 1.5 mm plate and physical fit coupon, DXF/SVG and geometry checks
 - `firmware/` – CircuitPython USB/BLE prototype and host tests
 - `docs/` – Parts, ordering, assembly and bench validation instructions
 
-### Generated files (ignored)
+### Current outputs
+
+- [ESYS upload](fab/pepper-esys.zip) and [general fabrication package](fab/pepper-prototype.zip) contain the same board in different formats.
+- [Plate choices](plate/README.md) and [enclosure choices](case/README.md) cover the open and framed assemblies.
+- [Electrical checks](review/README.md) and [build instructions](fab/README.md) describe how to regenerate the outputs.
+
+### Local files (ignored)
 The following files are intentionally **not tracked** via `.gitignore`:
 
 - 3D exports outside `case/print/`: `*.stl`, `*.step`, `*.stp`, `*.wrl`, `*.obj`
-- Fabrication outputs: Gerbers, drills, pick-and-place files
+- Loose Gerbers, drills, pick-and-place files and temporary exports
 - KiCad autosave, backup, and cache files
 - BOM exports (`.csv`, `.xlsx`)
 - OS / editor temporary files
 
-Generated outputs may be shared separately (e.g. releases) when the design is ready.
+The optional 3D preview is generated locally by `python kicad/preview_3d.py` with the switch models installed. Edit the board in `kicad/pepper/`.
 
 ## Tools
 

@@ -39,37 +39,34 @@ for f in fps.values():
     for pad in f.Pads():
         pair=(f.GetReference(),pad.GetNumber())
         if pair in nodes: assert pad.GetNetname().replace('{slash}','/')==nodes[pair].replace('{slash}','/'),pair
-original=pcbnew.LoadBoard(str(P/'review/baseline/pepper.kicad_pcb'))
-old={f.GetReference():f for f in original.GetFootprints() if f.GetReference()!='M2'}
-for ref,f in old.items():
-    now=fps[ref]
-    if ref=='J2':
-        assert now.GetFPID().GetLibItemName()=='JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical'
-        assert now.GetLayer()==pcbnew.B_Cu and now.GetValue()=='B2B-PH-SM4-TB'
-        assert sorted((p.GetNumber(),*pcbnew.ToMM(p.GetPosition()),p.GetNetname()) for p in now.Pads())==[
-            ('1',84,39,'BAT'),('2',86,39,'GND'),('MP',81.6,41.25,''),('MP',88.4,41.25,'')]
-        assert all(p.GetAttribute()==pcbnew.PAD_ATTRIB_SMD for p in now.Pads())
-        continue
-    dx=pcbnew.FromMM(-1.5) if ref=='J1' else 0
-    for before,after in zip(f.Pads(),now.Pads()):
-        assert before.GetNumber()==after.GetNumber()
-        if ref in ('SW11','SW17'):
-            assert now.GetPosition()==f.GetPosition() and now.GetOrientationDegrees()==90
-            assert now.GetFPID()==fps['SW15'].GetFPID()
-            pivot=now.GetPosition()
-            offset=before.GetPosition()-pivot
-            assert after.GetPosition()-pivot==pcbnew.VECTOR2I(offset.y,-offset.x)
-            assert after.GetOrientationDegrees()==90
-        elif ref=='U1' and after.GetNumber() in ('32','33'):
-            x=45110445 if after.GetNumber()=='32' else 43110445
-            assert (after.GetPosition().x,after.GetPosition().y)==(x,45036980)
-        else:
-            assert after.GetPosition().x-before.GetPosition().x==dx
-            assert after.GetPosition().y==before.GetPosition().y
-        assert before.GetSize()==after.GetSize() and before.GetDrillSize()==after.GetDrillSize()
-        assert before.GetLayerSet().FmtBin()==after.GetLayerSet().FmtBin()
-bb=b.GetBoardEdgesBoundingBox(); ob=original.GetBoardEdgesBoundingBox()
-assert bb.GetPosition()==ob.GetPosition() and bb.GetSize()==ob.GetSize()
+# Pin the reviewed pad geometry without keeping a second board in the tree.
+def geometry(f):
+    def xy(v): return [v.x,v.y]
+    pads=sorted([p.GetNumber(),*xy(p.GetPosition()),*xy(p.GetSize()),*xy(p.GetDrillSize()),
+                 p.GetOrientationDegrees(),p.GetLayerSet().FmtBin()] for p in f.Pads())
+    return hashlib.sha256(json.dumps(pads,separators=(',',':')).encode()).hexdigest()
+
+approved=json.loads((P/'review/pad-geometry.json').read_text())
+assert set(approved)==set(fps)
+for ref,f in fps.items():
+    assert geometry(f)==approved[ref], f'Check pad geometry for {ref}'
+now=fps['J2']
+assert now.GetFPID().GetLibItemName()=='JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical'
+assert now.GetLayer()==pcbnew.B_Cu and now.GetValue()=='B2B-PH-SM4-TB'
+assert sorted((p.GetNumber(),*pcbnew.ToMM(p.GetPosition()),p.GetNetname()) for p in now.Pads())==[
+    ('1',84,39,'BAT'),('2',86,39,'GND'),('MP',81.6,41.25,''),('MP',88.4,41.25,'')]
+assert all(p.GetAttribute()==pcbnew.PAD_ATTRIB_SMD for p in now.Pads())
+for ref in ('SW11','SW17'):
+    f=fps[ref]
+    assert f.GetOrientationDegrees()==90 and f.GetFPID()==fps['SW15'].GetFPID()
+    assert all(p.GetOrientationDegrees()==90 for p in f.Pads())
+for pad in fps['U1'].Pads():
+    if pad.GetNumber() in ('32','33'):
+        x=45110445 if pad.GetNumber()=='32' else 43110445
+        assert (pad.GetPosition().x,pad.GetPosition().y)==(x,45036980)
+bb=b.GetBoardEdgesBoundingBox()
+assert bb.GetPosition()==pcbnew.VECTOR2I(28550000,28550000)
+assert bb.GetSize()==pcbnew.VECTOR2I(76250000,118159625)
 assert len([z for z in b.Zones() if z.GetIsRuleArea()])==1
 erc=json.loads((out/'erc.json').read_text()); drc=json.loads((out/'drc.json').read_text())
 assert not any(s['violations'] for s in erc['sheets'])
