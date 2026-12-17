@@ -26,7 +26,7 @@
   "unconnected": 0,
   "parity": 0,
   "source_sha256": {
-    "kicad\\pepper\\pepper.kicad_pcb": "45268a48f6a42f4a385276d299ea471a51baa43be24b880a3d5936ad3cd2a930",
+    "kicad\\pepper\\pepper.kicad_pcb": "bc4e859c57a46786f92008d08c6f71e0a9e50fbe6b410fed37f74cd0d75bb27e",
     "kicad\\pepper\\pepper.kicad_pro": "b02327299983931fb77e739786e91b4fde4b61f6dd8eef8ace5c0e6e4ba66fd8",
     "kicad\\pepper\\pepper.kicad_sch": "68767995c142830cb76729e6aa0e4750d174bd0a92006827907d79b7e83917da"
   },

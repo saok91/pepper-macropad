@@ -1,4 +1,6 @@
-# pepper – Custom Macropad PCB
+# <img src="docs/pepper.svg" width="36" alt=""> Pepper – Custom Macropad PCB
+
+«فلفل نبین چه ریزه، بشکن ببین چه تیزه»
 
 This repository contains the **source design files** for **pepper**, a custom mechanical macropad designed using **KiCad**.
 

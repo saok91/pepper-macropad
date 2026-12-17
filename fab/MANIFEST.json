@@ -2,21 +2,21 @@
   "status": "PROTOTYPE_WITH_ASSEMBLY_CONDITIONS",
   "date": "2026-12-17",
   "source_sha256": {
-    "kicad\\pepper\\pepper.kicad_pcb": "45268a48f6a42f4a385276d299ea471a51baa43be24b880a3d5936ad3cd2a930",
+    "kicad\\pepper\\pepper.kicad_pcb": "bc4e859c57a46786f92008d08c6f71e0a9e50fbe6b410fed37f74cd0d75bb27e",
     "kicad\\pepper\\pepper.kicad_pro": "b02327299983931fb77e739786e91b4fde4b61f6dd8eef8ace5c0e6e4ba66fd8",
     "kicad\\pepper\\pepper.kicad_sch": "68767995c142830cb76729e6aa0e4750d174bd0a92006827907d79b7e83917da"
   },
   "files_sha256": {
-    "pepper-B_Cu.gbl": "85ead5f416dd7fc7df230bc2a7736ecc0946072afd6a7d80b70a1b905f79d1ed",
-    "pepper-B_Mask.gbs": "56c822481d3c9bcff67b51df7f3042b7ccd3e8b999e47a39494635e6663e12c3",
-    "pepper-B_Silkscreen.gbo": "ad00ac69838f6bcad36c2bfb93c00b37d991ffd501410974b0490ef5f42c2d90",
-    "pepper-Edge_Cuts.gm1": "ba51698ced7071c491af3e32928b76c1e444032c943acedce73d069e43705f4e",
-    "pepper-F_Cu.gtl": "46fcd1f097bf67d27bdcce79325c2dd5ca635744326e16832012dbcc5036a8b8",
-    "pepper-F_Mask.gts": "ac1f9683e94ec8002635e76bc14bed29bb13cd6123f6be70a2895badf1d38581",
-    "pepper-F_Silkscreen.gto": "7ee92caa6bc0f93ecfa3592f5f6ff9ad20765e708835cc02ab6862e6128b253e",
-    "pepper-job.gbrjob": "84db98f9215762b6edd1a672c508c22c7143b182f1123a8f014b00bf8f63ae92",
-    "pepper-NPTH.drl": "8a6f3fd88907b500202f377357132d1095b9b2658e6ea2c898f6e78ea12e14c2",
-    "pepper-PTH.drl": "7ac855f37391a47f0964b3871fe7cfb2f2da1f6bdc7d647c982ef8e19a0bdb8e"
+    "pepper-B_Cu.gbl": "55a93312bd12bf8353cccc1b5782ee581891172bd32e238dca544ed5aa576183",
+    "pepper-B_Mask.gbs": "ae9682651b266f500f26c1b131f105b58f4eaa263a4d52f6a64ae40ab97a08c7",
+    "pepper-B_Silkscreen.gbo": "2906379626a40897232206abb9b4ee5f9dfd29c104c57ec6de4d5a5125b790e6",
+    "pepper-Edge_Cuts.gm1": "1352a03890d60febee10e0aee57039f46db9d7696dddb35424498263a727e0e4",
+    "pepper-F_Cu.gtl": "833d278845c352fd1ace2be78401f1dd899eeef6df41ae38a9bc423e712a1f31",
+    "pepper-F_Mask.gts": "486ffd9b4991d648c6a98a6d4b6ec95d2444b37f283aee31d7ea6578d3ea32af",
+    "pepper-F_Silkscreen.gto": "ba87cc9958776212cc4091fd68ecb7887fc79f9ff8c4726958520a1d2c5c82e5",
+    "pepper-job.gbrjob": "a549c6cccf1fcef61365aa92b228dc750142b78c989a48a6e93e645d88b56d3e",
+    "pepper-NPTH.drl": "d8b1db54055b075bb49a930a2516cae8b0f5c002248d0cdf127242141ef41c6b",
+    "pepper-PTH.drl": "f9dcd356cbf09ba0638e7c8e570ebf41b064bb1fdee0007e75c071b278f5c908"
   },
   "erc": 0,
   "drc_errors": 0,
